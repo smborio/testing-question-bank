@@ -33,3 +33,13 @@ FEEDBACK (negotiable): Correct: brief confirmation. Three distinct wrong-answer 
 PRT/QTEST SUGGESTIONS: (1) the correct pattern: full marks, "correct" feedback. (2) empty pattern [0,0,0,0,0,0,0,0]: 0 with the missing-only feedback. (3) the correct pattern with one region added: 0 with the extra-only feedback. (4) the correct pattern with one region removed: 0 with the missing-only feedback. (5) one region removed and a different one added: 0 with the both feedback. Run these on at least two seeds.
 ```
 
+## Entry 2 — author · build round 1 (2026-11-30T11:25:55)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 1 attempt(s).
+Retriever gave the Author: Specialist_tools/Venn_diagrams.md, Specialist_tools/JSXGraph/Binding.md, Authoring/Answer_Tests/Grading_recipes.md, Authoring/Potential_response_trees.md, CAS/Random.md, STACK_question_admin/Testing.md, Authoring/Inputs/Input_options.md
+```
+
