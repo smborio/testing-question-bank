@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="stack">
+<name>
+<text>Create randomised stack assessing understanding</text>
+</name>
+<questiontext format="html">
+<text><![CDATA[<p>Shade the region of the Venn diagram that represents the set
+\[ {@exprtex@} \]
+Click a region to shade it, and click it again to unshade it. Here \(X^{C}\) is the complement of \(X\) in the universal set \(U\).</p>
+<div style="display:none">[[input:ans1]]</div>
+[[jsxgraph width="420px" height="340px" input-ref-ans1="ans1Ref"]]
+var inp = document.getElementById(ans1Ref);
+var st = [0,0,0,0,0,0,0,0];
+try { var v0 = JSON.parse(inp.value); if (v0.length === 8) { st = v0; } } catch (e) {}
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-4.5,3.8,4.5,-3.5], axis: false, showNavigation: false, showCopyright: false, browser: {}});
+var ring = {strokeColor: '#000000', strokeWidth: 2, fillOpacity: 0, highlight: false, fixed: true};
+var U = board.create('polygon', [[-4,-3],[4,-3],[4,3.3],[-4,3.3]], {fillOpacity: 0, highlight: false, fixed: true, vertices: {visible: false}, borders: {strokeColor: '#000000', highlight: false}});
+var cA = board.create('circle', [[-1,0.9], 1.5], ring);
+var cB = board.create('circle', [[1,0.9], 1.5], ring);
+var cC = board.create('circle', [[0,-0.8], 1.5], ring);
+var hid = {visible: false};
+var fillst = {fillColor: '#1f77b4', fillOpacity: 0, strokeWidth: 0, highlight: false, fixed: true};
+var ab = board.create('curveintersection', [cA, cB], hid);
+var ac = board.create('curveintersection', [cA, cC], hid);
+var bc = board.create('curveintersection', [cB, cC], hid);
+var abc = board.create('curveintersection', [ab, cC], hid);
+var aOnly = board.create('curvedifference', [board.create('curvedifference', [cA, cB], hid), cC], fillst);
+var bOnly = board.create('curvedifference', [board.create('curvedifference', [cB, cA], hid), cC], fillst);
+var cOnly = board.create('curvedifference', [board.create('curvedifference', [cC, cA], hid), cB], fillst);
+var abOnly = board.create('curvedifference', [ab, cC], fillst);
+var acOnly = board.create('curvedifference', [ac, cB], fillst);
+var bcOnly = board.create('curvedifference', [bc, cA], fillst);
+var abcR = board.create('curveintersection', [ab, cC], fillst);
+var outR = board.create('curvedifference', [U, board.create('curveunion', [board.create('curveunion', [cA, cB], hid), cC], hid)], fillst);
+var regs = [aOnly, bOnly, cOnly, abOnly, acOnly, bcOnly, abcR, outR];
+var txt = {fontSize: 18, anchorX: 'middle', anchorY: 'middle', fixed: true, highlight: false};
+board.create('text', [-2.2, 2.4, 'A'], txt);
+board.create('text', [2.2, 2.4, 'B'], txt);
+board.create('text', [0, -2.6, 'C'], txt);
+board.create('text', [3.6, 2.9, 'U'], txt);
+function refresh() {
+  for (var i = 0; i < 8; i++) { regs[i].setAttribute({fillOpacity: st[i] === 1 ? 0.5 : 0}); }
+  board.update();
+}
+function save() {
+  inp.value = JSON.stringify(st);
+  inp.dispatchEvent(new Event('change'));
+}
+var keymap = {'100': 0, '010': 1, '001': 2, '110': 3, '101': 4, '011': 5, '111': 6, '000': 7};
+board.on('down', function (e) {
+  var c = board.getUsrCoordsOfMouse(e);
+  var x = c[0], y = c[1];
+  if (x < -4 || x > 4 || y < -3 || y > 3.3) { return; }
+  var a = (Math.pow(x + 1, 2) + Math.pow(y - 0.9, 2) < 2.25) ? 1 : 0;
+  var b = (Math.pow(x - 1, 2) + Math.pow(y - 0.9, 2) < 2.25) ? 1 : 0;
+  var cc = (Math.pow(x, 2) + Math.pow(y + 0.8, 2) < 2.25) ? 1 : 0;
+  var k = keymap['' + a + b + cc];
+  st[k] = 1 - st[k];
+  refresh();
+  save();
+});
+refresh();
+save();
+[[/jsxgraph]]
+<p>[[validation:ans1]]</p>
+[[feedback:prt_ans1]]]]></text>
+</questiontext>
+<questionvariables>
+<text><![CDATA[regs: [[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1],[0,0,0]];
+perms: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
+comps: [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1],[1,1,0,0],[1,0,1,0],[1,0,0,1],[0,1,1,0],[0,1,0,1],[0,0,1,1]];
+mxop(o,u,w) := if o=1 then max(u,w) else min(u,w);
+stp(g,r) := block([x,y,z,u,w,inr,sg,o1,o2,tm,ci,cs,c1,c2,pp],
+  pp: g[1],
+  x: r[pp[1]], y: r[pp[2]], z: r[pp[3]],
+  o1: g[2], o2: g[3], tm: g[4],
+  ci: g[5][1], cs: g[5][2], c1: g[5][3], c2: g[5][4],
+  if tm=0 then (u: if c1=1 then 1-x else x, w: if c2=1 then 1-y else y, sg: if cs=1 then 1-z else z)
+  else (u: if c1=1 then 1-y else y, w: if c2=1 then 1-z else z, sg: if cs=1 then 1-x else x),
+  inr: mxop(o1,u,w),
+  if ci=1 then inr: 1-inr,
+  [inr, sg, mxop(o2,inr,sg)]);
+allcfg: create_list([p,o1,o2,tm,c],p,perms,o1,[0,1],o2,[0,1],tm,[0,1],c,comps);
+okcfg(g) := block([s], s: apply("+", map(lambda([r], stp(g,r)[3]), regs)), is(s>0 and s<8));
+valid: sublist(allcfg, okcfg);
+cfg: rand(valid);
+P: map(lambda([r], stp(cfg,r)), regs);
+s1: map(lambda([e], e[1]), P);
+s2: map(lambda([e], e[2]), P);
+ta1: map(lambda([e], e[3]), P);
+cl(p) := map(lambda([e], if e=1 then "#9ecae1" else "#ffffff"), p);
+cs1: cl(s1);
+cs2: cl(s2);
+cs3: cl(ta1);
+lt(i,f) := if f=1 then sconcat(["A","B","C"][i],"^{C}") else ["A","B","C"][i];
+sy(o) := if o=1 then "\\cup" else "\\cap";
+pm: cfg[1];
+o1: cfg[2];
+o2: cfg[3];
+tm: cfg[4];
+ci: cfg[5][1];
+cs: cfg[5][2];
+c1: cfg[5][3];
+c2: cfg[5][4];
+if tm=0 then (La: lt(pm[1],c1), Lb: lt(pm[2],c2), Lc: lt(pm[3],cs)) else (La: lt(pm[1],cs), Lb: lt(pm[2],c1), Lc: lt(pm[3],c2));
+if tm=0 then pr: sconcat(La," ",sy(o1)," ",Lb) else pr: sconcat(Lb," ",sy(o1)," ",Lc);
+pr2: if ci=1 then sconcat("(",pr,")^{C}") else sconcat("(",pr,")");
+exprtex: if tm=0 then sconcat(pr2," ",sy(o2)," ",Lc) else sconcat(La," ",sy(o2)," ",pr2);
+idx: makelist(i,i,1,8);
+i0: first(sublist(idx, lambda([i], is(ta1[i]=0))));
+i1: first(sublist(idx, lambda([i], is(ta1[i]=1))));
+tz: makelist(0,i,1,8);
+tadd: makelist(if i=i0 then 1 else ta1[i],i,1,8);
+tdel: makelist(if i=i1 then 0 else ta1[i],i,1,8);
+tboth: makelist(if i=i0 then 1 else if i=i1 then 0 else ta1[i],i,1,8);]]></text>
+</questionvariables>
+<generalfeedback format="html">
+<text><![CDATA[<p>We build the set \({@exprtex@}\) step by step. Shaded regions are blue.</p>
+<p><b>Step 1.</b> The bracket \({@pr2@}\): combine its two sets (a union shades everything in either set, an intersection only what is in both), then take the complement if there is a \(^{C}\) after the bracket. Any complement written on a single set inside the bracket is applied to that set first.</p>
+<svg width="260" height="190" viewBox="0 0 260 190">
+<defs>
+<clipPath id="[[quid id='b1'/]]"><circle cx="160" cy="70" r="45"/></clipPath>
+<clipPath id="[[quid id='c1'/]]"><circle cx="130" cy="122" r="45"/></clipPath>
+</defs>
+<rect x="5" y="5" width="250" height="180" fill="{@cs1[8]@}" stroke="black" stroke-width="2"/>
+<circle cx="100" cy="70" r="45" fill="{@cs1[1]@}"/>
+<circle cx="160" cy="70" r="45" fill="{@cs1[2]@}"/>
+<circle cx="130" cy="122" r="45" fill="{@cs1[3]@}"/>
+<circle cx="100" cy="70" r="45" fill="{@cs1[4]@}" clip-path="url(#[[quid id='b1'/]])"/>
+<circle cx="100" cy="70" r="45" fill="{@cs1[5]@}" clip-path="url(#[[quid id='c1'/]])"/>
+<circle cx="160" cy="70" r="45" fill="{@cs1[6]@}" clip-path="url(#[[quid id='c1'/]])"/>
+<g clip-path="url(#[[quid id='b1'/]])"><circle cx="100" cy="70" r="45" fill="{@cs1[7]@}" clip-path="url(#[[quid id='c1'/]])"/></g>
+<circle cx="100" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="160" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="130" cy="122" r="45" fill="none" stroke="black" stroke-width="2"/>
+<text x="70" y="45" font-size="16">A</text><text x="180" y="45" font-size="16">B</text><text x="125" y="170" font-size="16">C</text>
+</svg>
+<p><b>Step 2.</b> The remaining set, \({@Lc@}\) or \({@La@}\) (the one outside the bracket), with its complement if it has one.</p>
+<svg width="260" height="190" viewBox="0 0 260 190">
+<defs>
+<clipPath id="[[quid id='b2'/]]"><circle cx="160" cy="70" r="45"/></clipPath>
+<clipPath id="[[quid id='c2'/]]"><circle cx="130" cy="122" r="45"/></clipPath>
+</defs>
+<rect x="5" y="5" width="250" height="180" fill="{@cs2[8]@}" stroke="black" stroke-width="2"/>
+<circle cx="100" cy="70" r="45" fill="{@cs2[1]@}"/>
+<circle cx="160" cy="70" r="45" fill="{@cs2[2]@}"/>
+<circle cx="130" cy="122" r="45" fill="{@cs2[3]@}"/>
+<circle cx="100" cy="70" r="45" fill="{@cs2[4]@}" clip-path="url(#[[quid id='b2'/]])"/>
+<circle cx="100" cy="70" r="45" fill="{@cs2[5]@}" clip-path="url(#[[quid id='c2'/]])"/>
+<circle cx="160" cy="70" r="45" fill="{@cs2[6]@}" clip-path="url(#[[quid id='c2'/]])"/>
+<g clip-path="url(#[[quid id='b2'/]])"><circle cx="100" cy="70" r="45" fill="{@cs2[7]@}" clip-path="url(#[[quid id='c2'/]])"/></g>
+<circle cx="100" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="160" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="130" cy="122" r="45" fill="none" stroke="black" stroke-width="2"/>
+<text x="70" y="45" font-size="16">A</text><text x="180" y="45" font-size="16">B</text><text x="125" y="170" font-size="16">C</text>
+</svg>
+<p><b>Step 3.</b> Combine the two diagrams with the outer operation (union: shaded in either; intersection: shaded in both). This gives the final answer \({@exprtex@}\).</p>
+<svg width="260" height="190" viewBox="0 0 260 190">
+<defs>
+<clipPath id="[[quid id='b3'/]]"><circle cx="160" cy="70" r="45"/></clipPath>
+<clipPath id="[[quid id='c3'/]]"><circle cx="130" cy="122" r="45"/></clipPath>
+</defs>
+<rect x="5" y="5" width="250" height="180" fill="{@cs3[8]@}" stroke="black" stroke-width="2"/>
+<circle cx="100" cy="70" r="45" fill="{@cs3[1]@}"/>
+<circle cx="160" cy="70" r="45" fill="{@cs3[2]@}"/>
+<circle cx="130" cy="122" r="45" fill="{@cs3[3]@}"/>
+<circle cx="100" cy="70" r="45" fill="{@cs3[4]@}" clip-path="url(#[[quid id='b3'/]])"/>
+<circle cx="100" cy="70" r="45" fill="{@cs3[5]@}" clip-path="url(#[[quid id='c3'/]])"/>
+<circle cx="160" cy="70" r="45" fill="{@cs3[6]@}" clip-path="url(#[[quid id='c3'/]])"/>
+<g clip-path="url(#[[quid id='b3'/]])"><circle cx="100" cy="70" r="45" fill="{@cs3[7]@}" clip-path="url(#[[quid id='c3'/]])"/></g>
+<circle cx="100" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="160" cy="70" r="45" fill="none" stroke="black" stroke-width="2"/>
+<circle cx="130" cy="122" r="45" fill="none" stroke="black" stroke-width="2"/>
+<text x="70" y="45" font-size="16">A</text><text x="180" y="45" font-size="16">B</text><text x="125" y="170" font-size="16">C</text>
+</svg>]]></text>
+</generalfeedback>
+<specificfeedback format="html">
+  <text></text>
+</specificfeedback>
+<questionnote format="moodle_auto_format">
+<text>\({@exprtex@}\), pattern {@ta1@}</text>
+</questionnote>
+<penalty>0</penalty>
+<input>
+<name>ans1</name>
+<type>algebraic</type>
+<tans>ta1</tans>
+<showvalidation>0</showvalidation>
+<mustverify>0</mustverify>
+<options>hideanswer</options>
+<insertstars>1</insertstars>
+<boxsize>15</boxsize>
+<strictsyntax>1</strictsyntax>
+<syntaxhint></syntaxhint>
+<syntaxattribute>0</syntaxattribute>
+<forbidwords></forbidwords>
+<allowwords></allowwords>
+<forbidfloat>1</forbidfloat>
+<requirelowestterms>0</requirelowestterms>
+<checkanswertype>0</checkanswertype>
+</input>
+<prt>
+  <name>prt_ans1</name>
+  <value>1</value>
+  <autosimplify>1</autosimplify>
+  <feedbackstyle>1</feedbackstyle>
+  <feedbackvariables>
+    <text>okl: if listp(ans1) then is(length(ans1)=8) else false;
+miss: if okl then length(sublist(idx, lambda([i], is(ta1[i]=1 and ans1[i]=0)))) else 8;
+extra: if okl then length(sublist(idx, lambda([i], is(ta1[i]=0 and ans1[i]=1)))) else 0;</text>
+  </feedbackvariables>
+  <node>
+    <name>0</name>
+    <description>Any region missing?</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>miss</sans>
+    <tans>0</tans>
+    <truenextnode>1</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <trueanswernote>prt_ans1-1-T</trueanswernote>
+    <falsenextnode>2</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-1-F</falseanswernote>
+  </node>
+  <node>
+    <name>1</name>
+    <description>None missing; any extra?</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>extra</sans>
+    <tans>0</tans>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ans1-2-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Correct: the shaded regions are exactly the set.</p>]]></text>
+    </truefeedback>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falsenextnode>-1</falsenextnode>
+    <falseanswernote>prt_ans1-2-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>Some shaded regions do not belong to the set. Work through the expression step by step, bracket first.</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>2</name>
+    <description>Some missing; any extra?</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>extra</sans>
+    <tans>0</tans>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>0</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ans1-3-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Some regions that belong to the set are not shaded yet. Check each operation and complement in turn.</p>]]></text>
+    </truefeedback>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falsenextnode>-1</falsenextnode>
+    <falseanswernote>prt_ans1-3-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>Some regions are missing and some shaded regions should not be. Check whether each complement applies to a single set or to the whole bracket.</p>]]></text>
+    </falsefeedback>
+  </node>
+</prt>
+</question>
+</quiz>
