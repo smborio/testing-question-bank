@@ -1,19 +1,20 @@
-GOAL (non-negotiable): Student shades the regions of a three-set Venn diagram matching a given set expression (calculate/construct); tests reading union, intersection, complement.
+GOAL (non-negotiable): Assess understanding of set operations: given a randomised expression in A, B, C, the student shades the matching regions of an interactive three-set Venn diagram. Question name "Set operations", default grade 1.
 
-STRUCTURE (non-negotiable): One part. Expression shown, interactive JSXGraph diagram of A, B, C in universal rectangle U. Student clicks any of 8 regions (A only, B only, C only, A∩B only, A∩C only, B∩C only, A∩B∩C, outside all) to shade/unshade. Initially unshaded. Question name "Set operations", default grade 1.
+STRUCTURE (non-negotiable): Single part. One JSXGraph Venn diagram of three sets A, B, C inside a universal set U, with eight independently clickable regions (A only, B only, C only, A∩B only, A∩C only, B∩C only, A∩B∩C, and the outside region within U). Clicking toggles shade/unshade. Initially nothing is shaded. The state is stored as an 8-element 0/1 list in a hidden input (must-verify and validation display off); the grading is done only in Maxima. General Feedback is a graphical worked solution: static inline SVG Venn diagrams showing the intermediate sub-expressions and the final shaded region.
 
-RANDOMIZATION (negotiable): Expression (X op1 Y) op2 Z, X,Y,Z random permutation of A,B,C (each once); op1, op2 each union or intersection. Complements chosen from slots X, Y, Z, inner group (X op1 Y); 1 or 2 total; never on the whole expression. Notation ^C, e.g. A^C, (A ∩ B)^C. Reject draws whose shaded set is empty or all of U. Balance operators, number and position of complements. Question note records the expression.
+RANDOMIZATION (negotiable): Expression uses each of A, B, C exactly once, with two binary operations (each union or intersection) and one or two complements. Complements are written ^C (e.g. A^C ∪ (B ∩ C)^C is not allowed to be wholly complemented). Complements may apply to a single set or to the inner bracketed compound (two sets joined by one operation), never to the whole expression. Templates are of the form (X op1 Y) op2 Z or X op2 (Y op1 Z), with the letters permuted randomly, op1/op2 drawn from union/intersection, and then one or two complement placements chosen from: on a single set, or on the bracketed pair. Exclude any variant whose answer is empty or the whole of U, and avoid duplicates of the same shading pattern when drawing. The correct shading is computed from the expression by evaluating each of the 8 regions as a membership pattern (0/1 for each of A, B, C), so it is never typed by hand. The question note records the expression and the region pattern.
 
-ANSWER TESTS (negotiable): Selection stored as 8-entry 0/1 list in a hidden input bound to the JSXGraph board; no grading in browser. All-or-nothing: correct only if selection exactly equals the correct regions. Form only: not used.
+ANSWER TESTS (negotiable): All-or-nothing: score 1 only if the set of shaded regions equals the correct set exactly, else 0. Compute the missing regions (correct but not shaded) and the extra regions (shaded but not correct) to choose the feedback branch. Form only: not applicable; full marks need the exact set of regions. An empty submission counts as wrong (all regions missing).
 
-FEEDBACK (negotiable): Right: short confirmation. Missing regions only: "some regions that belong to the set are not shaded" (not naming them). Extra only: "some shaded regions are not in the set". Both: says both. No separate branch for De Morgan slips (they land in these branches). General Feedback: graphical worked solution with static diagrams for each step (complemented sets, inner group, final shaded region) matching the variant.
+FEEDBACK (negotiable): Correct: brief confirmation. Three distinct wrong-answer branches, all scoring 0: (1) only missing regions: "Some regions that belong to the set are not shaded yet"; (2) only incorrectly shaded regions: "Some shaded regions do not belong to the set"; (3) both: "Some regions are missing and some shaded regions should not be". Hints do not name the specific regions. Likely mistake worth noting: a complement applied to a single set instead of the whole bracket, which yields the wrong pattern; covered by the generic branches. Worked solution: step-by-step diagrams (inner bracket, its complement or union/intersection, the other terms, then the final result) with a short text naming each step.
 
-PRT/QTEST SUGGESTIONS: correct selection (score 1); empty (0, missing); correct plus one extra region (0, extra); correct minus one region (0, missing); one swapped (0, both); all 8 shaded (0, extra); run on several seeds incl. 2-complement cases.
+PRT/QTEST SUGGESTIONS: (1) the correct pattern: full marks, "correct" feedback. (2) empty pattern [0,0,0,0,0,0,0,0]: 0 with the missing-only feedback. (3) the correct pattern with one region added: 0 with the extra-only feedback. (4) the correct pattern with one region removed: 0 with the missing-only feedback. (5) one region removed and a different one added: 0 with the both feedback. Run these on at least two seeds.
 
-REFERENCE POINTERS:
+REFERENCE POINTERS (optional):
 Specialist_tools/Venn_diagrams.md
 Specialist_tools/JSXGraph/Binding.md
 Authoring/Potential_response_trees.md
-Authoring/Question_note.md
+Authoring/Feedback.md
+CAS/Random.md
 
-ADDITIONAL LANGUAGES: (none)
+ADDITIONAL LANGUAGES (optional): (none)
