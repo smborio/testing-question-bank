@@ -73,3 +73,18 @@ STACK API check: did NOT pass (stuck_error) after 2 attempt(s).
 Retriever gave the Author: Specialist_tools/Drag_and_drop/Parsons.md, Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, CAS/Random.md, Authoring/Feedback.md, Specialist_tools/Drag_and_drop/Proof_assessment.md
 ```
 
+## Entry 3 — planner · review (2026-12-01T11:52:10)
+
+**Reference files fetched:**
+- (none)
+
+```text
+Review decision: REJECT (keep_draft=True, plan_changed=False)
+Feedback to Author: 1) Fix the build error "Leftover unevaluated CASText found in 'block 1 drawn in its own frame'". It repeated unchanged across two rounds. Check the [[parsons input="ans1"]] ... [[/parsons]] block in the question text against Parsons.md. The {# parsons_encode(proof_steps) #} inside the block is the suspect. Use exactly the block contents and syntax the Parsons page shows, and do not leave any raw {# #} or {@ @} inside it.
+2) Display change requested by the teacher, in every proof-step block (s1 to s6 and d1 to d3) and in the worked solution:
+- Write sums with the limits above and below: \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{a^n}\), not \(\sum 1/a^n\).
+- Write all fractions with \frac{}{}, not a slash. For example s1 becomes \(0<\frac{1}{a^n+b}<\frac{1}{a^n}\), r = \frac{1}{a}, and 0<\frac{1}{a}<1. Apply the same to the sums and fractions in s2, s3, s4, s5, s6, d1 and d2.
+- Use the doubled backslashes that sconcat strings need in Maxima.
+3) In the PRT, give the distractor-hint nodes 2, 3 and 4 an explicit score of 0 on both branches. They currently carry truescore 1. Keep the final score 0 for any non-valid proof.
+```
+
