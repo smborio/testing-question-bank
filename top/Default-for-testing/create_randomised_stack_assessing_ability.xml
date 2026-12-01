@@ -7,26 +7,24 @@
 <questiontext format="html">
 <text><![CDATA[<p>Prove that the series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{{@a@}^n+{@b@}}\) converges, using the comparison test with a geometric series.</p>
 <p>Drag the statements into a valid order. Some statements do not belong to a correct proof, so leave those out.</p>
-[[parsons input="ans1"]]
-{# parsons_encode(proof_steps) #}
-[[/parsons]]
+[[parsons input="ans1"]]{# parsons_encode(proof_steps) #}[[/parsons]]
 <p>[[input:ans1]] [[validation:ans1]]</p>
 [[feedback:prt_ans1]]]]></text>
 </questiontext>
 <questionvariables>
-<text><![CDATA[stack_include("contribl://prooflib.mac");
+<text>stack_include("contribl://prooflib.mac");
 a: rand_with_step(2,8,1);
 b: rand_with_step(1,8,1);
 steps_ord: [
-["s1", sconcat("Note that, for every \\(n\\ge 1\\), \\(0<\\frac{1}{", a, "^n+", b, "}<\\frac{1}{", a, "^n}\\).")],
+["s1", sconcat("Note that, for every \\(n\\ge 1\\), \\(0\\lt\\frac{1}{", a, "^n+", b, "}\\lt\\frac{1}{", a, "^n}\\).")],
 ["s2", sconcat("The series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) is a geometric series,")],
 ["s3", sconcat("and its common ratio is \\(r=\\frac{1}{", a, "}\\).")],
-["s4", sconcat("For this value of \\(r\\), since \\(0<\\frac{1}{", a, "}<1\\), we have \\(|r|<1\\).")],
+["s4", sconcat("For this value of \\(r\\), since \\(0\\lt\\frac{1}{", a, "}\\lt 1\\), we have \\(|r|\\lt 1\\).")],
 ["s5", sconcat("Therefore, the geometric series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) converges.")],
 ["s6", sconcat("It now follows from the comparison test that \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n+", b, "}\\) converges.")],
 ["d1", sconcat("The series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) is an arithmetic series,")],
 ["d2", sconcat("Its common ratio is \\(r=", a, "\\).")],
-["d3", "For convergence we need \\(|r|>1\\)."]
+["d3", "For convergence we need \\(|r|\\gt 1\\)."]
 ];
 proof_steps: random_permutation(steps_ord);
 ta: proof("s1","s2","s3","s4","s5","s6");
@@ -41,13 +39,13 @@ t_extra: parsons_answer(proof("s1","s2","s3","s4","s5","s6","d1"), proof_steps);
 t_miss: parsons_answer(proof("s1","s2","s3","s4","s5"), proof_steps);
 t_mid: parsons_answer(proof("s2","s3","s1","s4","s5","s6"), proof_steps);
 t_s6: parsons_answer(proof("s1","s2","s3","s4","s6","s5"), proof_steps);
-t_sw: parsons_answer(proof("s1","s2","s4","s3","s5","s6"), proof_steps);]]></text>
+t_sw: parsons_answer(proof("s1","s2","s4","s3","s5","s6"), proof_steps);</text>
 </questionvariables>
 <generalfeedback format="html">
 <text><![CDATA[<p>We use the comparison test with a convergent geometric series.</p>
-<p>Note that, for every \(n\ge 1\), \(0<\frac{1}{ {@a@}^n+{@b@} }<\frac{1}{ {@a@}^n }\).</p>
+<p>Note that, for every \(n\ge 1\), \(0\lt\frac{1}{ {@a@}^n+{@b@} }\lt\frac{1}{ {@a@}^n }\).</p>
 <p>The series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n }\) is a geometric series, and its common ratio is \(r=\frac{1}{ {@a@} }\).</p>
-<p>For this value of \(r\), since \(0<\frac{1}{ {@a@} }<1\), we have \(|r|<1\). Therefore the geometric series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n }\) converges.</p>
+<p>For this value of \(r\), since \(0\lt\frac{1}{ {@a@} }\lt 1\), we have \(|r|\lt 1\). Therefore the geometric series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n }\) converges.</p>
 <p>It now follows from the comparison test that \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n+{@b@} }\) converges.</p>]]></text>
 </generalfeedback>
 <specificfeedback format="html">
@@ -141,7 +139,7 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <truescore>0</truescore>
     <trueanswernote>prt_ans1-3-T</trueanswernote>
     <truefeedback format="html">
-      <text><![CDATA[<p>The terms \(1/a^n\) are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
+      <text><![CDATA[<p>The terms \(\frac{1}{a^n}\) of the series are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
     </truefeedback>
     <falsenextnode>3</falsenextnode>
     <falsescoremode>=</falsescoremode>
