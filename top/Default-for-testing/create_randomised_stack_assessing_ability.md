@@ -88,3 +88,13 @@ Feedback to Author: 1) Fix the build error "Leftover unevaluated CASText found i
 3) In the PRT, give the distractor-hint nodes 2, 3 and 4 an explicit score of 0 on both branches. They currently carry truescore 1. Keep the final score 0 for any non-valid proof.
 ```
 
+## Entry 4 — author · build round 2 (2026-12-01T11:53:53)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: did NOT pass (stuck_error) after 2 attempt(s).
+Retriever gave the Author: Specialist_tools/Drag_and_drop/Parsons.md, Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, CAS/Random.md, Authoring/Feedback.md, Specialist_tools/Drag_and_drop/Proof_assessment.md
+```
+

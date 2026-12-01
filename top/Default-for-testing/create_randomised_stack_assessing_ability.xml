@@ -5,7 +5,7 @@
 <text>Create randomised stack assessing ability</text>
 </name>
 <questiontext format="html">
-<text><![CDATA[<p>Prove that the series \(\sum_{n=1}^{\infty}\frac{1}{{@a@}^n+{@b@}}\) converges, using the comparison test with a geometric series.</p>
+<text><![CDATA[<p>Prove that the series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{{@a@}^n+{@b@}}\) converges, using the comparison test with a geometric series.</p>
 <p>Drag the statements into a valid order. Some statements do not belong to a correct proof, so leave those out.</p>
 [[parsons input="ans1"]]
 {# parsons_encode(proof_steps) #}
@@ -18,13 +18,13 @@
 a: rand_with_step(2,8,1);
 b: rand_with_step(1,8,1);
 steps_ord: [
-["s1", sconcat("Note that, for every \\(n\\ge 1\\), \\(0<1/(", a, "^n+", b, ")<1/", a, "^n\\).")],
-["s2", sconcat("The series \\(\\sum 1/", a, "^n\\) is a geometric series,")],
-["s3", sconcat("and its common ratio is \\(r=1/", a, "\\).")],
-["s4", sconcat("For this value of \\(r\\), since \\(0<1/", a, "<1\\), we have \\(|r|<1\\).")],
-["s5", sconcat("Therefore, the geometric series \\(\\sum 1/", a, "^n\\) converges.")],
-["s6", sconcat("It now follows from the comparison test that \\(\\sum 1/(", a, "^n+", b, ")\\) converges.")],
-["d1", sconcat("The series \\(\\sum 1/", a, "^n\\) is an arithmetic series,")],
+["s1", sconcat("Note that, for every \\(n\\ge 1\\), \\(0<\\frac{1}{", a, "^n+", b, "}<\\frac{1}{", a, "^n}\\).")],
+["s2", sconcat("The series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) is a geometric series,")],
+["s3", sconcat("and its common ratio is \\(r=\\frac{1}{", a, "}\\).")],
+["s4", sconcat("For this value of \\(r\\), since \\(0<\\frac{1}{", a, "}<1\\), we have \\(|r|<1\\).")],
+["s5", sconcat("Therefore, the geometric series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) converges.")],
+["s6", sconcat("It now follows from the comparison test that \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n+", b, "}\\) converges.")],
+["d1", sconcat("The series \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{", a, "^n}\\) is an arithmetic series,")],
 ["d2", sconcat("Its common ratio is \\(r=", a, "\\).")],
 ["d3", "For convergence we need \\(|r|>1\\)."]
 ];
@@ -45,10 +45,10 @@ t_sw: parsons_answer(proof("s1","s2","s4","s3","s5","s6"), proof_steps);]]></tex
 </questionvariables>
 <generalfeedback format="html">
 <text><![CDATA[<p>We use the comparison test with a convergent geometric series.</p>
-<p>Note that, for every \(n\ge 1\), \(0<1/({@a@}^n+{@b@})<1/{@a@}^n\).</p>
-<p>The series \(\sum 1/{@a@}^n\) is a geometric series, and its common ratio is \(r=1/{@a@}\).</p>
-<p>For this value of \(r\), since \(0<1/{@a@}<1\), we have \(|r|<1\). Therefore the geometric series \(\sum 1/{@a@}^n\) converges.</p>
-<p>It now follows from the comparison test that \(\sum 1/({@a@}^n+{@b@})\) converges.</p>]]></text>
+<p>Note that, for every \(n\ge 1\), \(0<\frac{1}{ {@a@}^n+{@b@} }<\frac{1}{ {@a@}^n }\).</p>
+<p>The series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n }\) is a geometric series, and its common ratio is \(r=\frac{1}{ {@a@} }\).</p>
+<p>For this value of \(r\), since \(0<\frac{1}{ {@a@} }<1\), we have \(|r|<1\). Therefore the geometric series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n }\) converges.</p>
+<p>It now follows from the comparison test that \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{ {@a@}^n+{@b@} }\) converges.</p>]]></text>
 </generalfeedback>
 <specificfeedback format="html">
   <text></text>
@@ -138,7 +138,7 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <truenextnode>3</truenextnode>
     <quiet>0</quiet>
     <truescoremode>=</truescoremode>
-    <truescore>1</truescore>
+    <truescore>0</truescore>
     <trueanswernote>prt_ans1-3-T</trueanswernote>
     <truefeedback format="html">
       <text><![CDATA[<p>The terms \(1/a^n\) are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
@@ -157,7 +157,7 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <truenextnode>4</truenextnode>
     <quiet>0</quiet>
     <truescoremode>=</truescoremode>
-    <truescore>1</truescore>
+    <truescore>0</truescore>
     <trueanswernote>prt_ans1-4-T</trueanswernote>
     <truefeedback format="html">
       <text><![CDATA[<p>Recheck the common ratio, the ratio of consecutive terms.</p>]]></text>
@@ -176,7 +176,7 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <truenextnode>5</truenextnode>
     <quiet>0</quiet>
     <truescoremode>=</truescoremode>
-    <truescore>1</truescore>
+    <truescore>0</truescore>
     <trueanswernote>prt_ans1-5-T</trueanswernote>
     <truefeedback format="html">
       <text><![CDATA[<p>Recheck the convergence condition for a geometric series.</p>]]></text>
@@ -355,6 +355,20 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
   <testinput>
     <name>ans1</name>
     <value>CT:{#t_sw#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-F</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>12</testcase>
+  <description>ans1: its last two blocks swapped (tried by the build)</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#parsons_answer(ev(apply(op(first(tans_p)), append(firstn(args(first(tans_p)), length(args(first(tans_p))) - 2), [last(args(first(tans_p))), part(args(first(tans_p)), length(args(first(tans_p))) - 1)])), simp), second(tans_p))#}</value>
   </testinput>
   <expected>
     <name>prt_ans1</name>
