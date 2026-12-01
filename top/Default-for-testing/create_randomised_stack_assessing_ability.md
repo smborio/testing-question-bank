@@ -98,3 +98,13 @@ STACK API check: did NOT pass (stuck_error) after 2 attempt(s).
 Retriever gave the Author: Specialist_tools/Drag_and_drop/Parsons.md, Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, CAS/Random.md, Authoring/Feedback.md, Specialist_tools/Drag_and_drop/Proof_assessment.md
 ```
 
+## Entry 5 — planner · review (2026-12-01T11:59:10)
+
+**Reference files fetched:**
+- Specialist_tools/Drag_and_drop/Parsons.md
+
+```text
+Review decision: REJECT (keep_draft=True, plan_changed=False)
+Feedback to Author: Build error, repeated in both rounds: "Leftover unevaluated CASText found in 'block 1 drawn in its own frame'". Suspected cause: a bare `<` inside the proof-step strings. Use `\\lt` instead of `<` throughout, in every block string (s1, s4, and any other with `<`) and in the worked solution, the PRT feedback and anywhere else a `<` is displayed as maths. Do not put a bare `<` inside any LaTeX in the Parsons block strings. Also change the D1 hint to use \\frac{1}{a^n} instead of 1/a^n. Keep everything else as it is: the \\frac fractions, sums with limits above and below, distractor-hint nodes scoring 0. If the same error comes back unchanged, stop and report it as an app problem.
+```
+
