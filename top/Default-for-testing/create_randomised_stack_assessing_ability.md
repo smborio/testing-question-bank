@@ -128,3 +128,13 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: Keep the draft as it is. Its grading was tried on three variants and works: arrangement A and B score 1, D2 and a swap of S3/S4 score 0. The error "Leftover unevaluated CASText found in 'block 1 drawn in its own frame'" repeated word for word across three rounds with different step wording, so it is probably a false alarm in the build check on the Parsons block, not a fault in the question. Do not rewrite the proof steps, the PRT or the tests. Only if there is a low-risk way to do it, try one small change to the Parsons block: compute the encoded string in the question variables (for example enc: parsons_encode(proof_steps);) and put only {# enc #} inside [[parsons input="ans1"]]...[[/parsons]]. Otherwise resubmit the same draft. Optional cosmetic fix: in the D1 hint, show the value of a in \frac{1}{a^n}, not a literal a.
 ```
 
+## Entry 8 — author · build round 4 (2026-12-01T12:11:18)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: did NOT pass (stuck_error) after 2 attempt(s).
+Retriever gave the Author: Specialist_tools/Drag_and_drop/Parsons.md, Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, CAS/Random.md, Authoring/Feedback.md, Specialist_tools/Drag_and_drop/Proof_assessment.md
+```
+

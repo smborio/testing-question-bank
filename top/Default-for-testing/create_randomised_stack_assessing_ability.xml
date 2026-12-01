@@ -7,7 +7,9 @@
 <questiontext format="html">
 <text><![CDATA[<p>Prove that the series \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{{@a@}^n+{@b@}}\) converges, using the comparison test with a geometric series.</p>
 <p>Drag the statements into a valid order. Some statements do not belong to a correct proof, so leave those out.</p>
-[[parsons input="ans1"]]{# parsons_encode(proof_steps) #}[[/parsons]]
+[[parsons input="ans1"]]
+{# enc #}
+[[/parsons]]
 <p>[[input:ans1]] [[validation:ans1]]</p>
 [[feedback:prt_ans1]]]]></text>
 </questiontext>
@@ -27,6 +29,7 @@ steps_ord: [
 ["d3", "For convergence we need \\(|r|\\gt 1\\)."]
 ];
 proof_steps: random_permutation(steps_ord);
+enc: parsons_encode(proof_steps);
 ta: proof("s1","s2","s3","s4","s5","s6");
 tb: proof("s2","s3","s4","s5","s1","s6");
 tans_p: [ta, proof_steps];
@@ -139,7 +142,7 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <truescore>0</truescore>
     <trueanswernote>prt_ans1-3-T</trueanswernote>
     <truefeedback format="html">
-      <text><![CDATA[<p>The terms \(\frac{1}{a^n}\) of the series are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
+      <text><![CDATA[<p>The terms \(\frac{1}{{@a@}^n}\) of the series are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
     </truefeedback>
     <falsenextnode>3</falsenextnode>
     <falsescoremode>=</falsescoremode>
