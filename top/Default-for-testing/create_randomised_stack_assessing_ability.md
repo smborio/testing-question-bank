@@ -63,3 +63,13 @@ PRT/QTEST SUGGESTIONS: Tests, all on the Parsons input, built from the teacher's
  11. Empty answer -> 0.
 ```
 
+## Entry 2 — author · build round 1 (2026-12-01T11:50:27)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: did NOT pass (stuck_error) after 2 attempt(s).
+Retriever gave the Author: Specialist_tools/Drag_and_drop/Parsons.md, Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, CAS/Random.md, Authoring/Feedback.md, Specialist_tools/Drag_and_drop/Proof_assessment.md
+```
+

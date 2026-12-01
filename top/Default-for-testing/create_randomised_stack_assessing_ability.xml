@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="stack">
+<name>
+<text>Create randomised stack assessing ability</text>
+</name>
+<questiontext format="html">
+<text><![CDATA[<p>Prove that the series \(\sum_{n=1}^{\infty}\frac{1}{{@a@}^n+{@b@}}\) converges, using the comparison test with a geometric series.</p>
+<p>Drag the statements into a valid order. Some statements do not belong to a correct proof, so leave those out.</p>
+[[parsons input="ans1"]]
+{# parsons_encode(proof_steps) #}
+[[/parsons]]
+<p>[[input:ans1]] [[validation:ans1]]</p>
+[[feedback:prt_ans1]]]]></text>
+</questiontext>
+<questionvariables>
+<text><![CDATA[stack_include("contribl://prooflib.mac");
+a: rand_with_step(2,8,1);
+b: rand_with_step(1,8,1);
+steps_ord: [
+["s1", sconcat("Note that, for every \\(n\\ge 1\\), \\(0<1/(", a, "^n+", b, ")<1/", a, "^n\\).")],
+["s2", sconcat("The series \\(\\sum 1/", a, "^n\\) is a geometric series,")],
+["s3", sconcat("and its common ratio is \\(r=1/", a, "\\).")],
+["s4", sconcat("For this value of \\(r\\), since \\(0<1/", a, "<1\\), we have \\(|r|<1\\).")],
+["s5", sconcat("Therefore, the geometric series \\(\\sum 1/", a, "^n\\) converges.")],
+["s6", sconcat("It now follows from the comparison test that \\(\\sum 1/(", a, "^n+", b, ")\\) converges.")],
+["d1", sconcat("The series \\(\\sum 1/", a, "^n\\) is an arithmetic series,")],
+["d2", sconcat("Its common ratio is \\(r=", a, "\\).")],
+["d3", "For convergence we need \\(|r|>1\\)."]
+];
+proof_steps: random_permutation(steps_ord);
+ta: proof("s1","s2","s3","s4","s5","s6");
+tb: proof("s2","s3","s4","s5","s1","s6");
+tans_p: [ta, proof_steps];
+tA_s: parsons_answer(ta, proof_steps);
+tB_s: parsons_answer(tb, proof_steps);
+t_d1: parsons_answer(proof("s1","d1","s3","s4","s5","s6"), proof_steps);
+t_d2: parsons_answer(proof("s1","s2","d2","s4","s5","s6"), proof_steps);
+t_d3: parsons_answer(proof("s1","s2","s3","d3","s5","s6"), proof_steps);
+t_extra: parsons_answer(proof("s1","s2","s3","s4","s5","s6","d1"), proof_steps);
+t_miss: parsons_answer(proof("s1","s2","s3","s4","s5"), proof_steps);
+t_mid: parsons_answer(proof("s2","s3","s1","s4","s5","s6"), proof_steps);
+t_s6: parsons_answer(proof("s1","s2","s3","s4","s6","s5"), proof_steps);
+t_sw: parsons_answer(proof("s1","s2","s4","s3","s5","s6"), proof_steps);]]></text>
+</questionvariables>
+<generalfeedback format="html">
+<text><![CDATA[<p>We use the comparison test with a convergent geometric series.</p>
+<p>Note that, for every \(n\ge 1\), \(0<1/({@a@}^n+{@b@})<1/{@a@}^n\).</p>
+<p>The series \(\sum 1/{@a@}^n\) is a geometric series, and its common ratio is \(r=1/{@a@}\).</p>
+<p>For this value of \(r\), since \(0<1/{@a@}<1\), we have \(|r|<1\). Therefore the geometric series \(\sum 1/{@a@}^n\) converges.</p>
+<p>It now follows from the comparison test that \(\sum 1/({@a@}^n+{@b@})\) converges.</p>]]></text>
+</generalfeedback>
+<specificfeedback format="html">
+  <text></text>
+</specificfeedback>
+<questionnote format="moodle_auto_format">
+<text>\(a={@a@}, b={@b@}\)</text>
+</questionnote>
+<penalty>0</penalty>
+<input>
+<name>ans1</name>
+<type>parsons</type>
+<tans>tans_p</tans>
+<mustverify>0</mustverify>
+<showvalidation>0</showvalidation>
+<boxsize>15</boxsize>
+<strictsyntax>1</strictsyntax>
+<insertstars>0</insertstars>
+<syntaxhint></syntaxhint>
+<syntaxattribute>0</syntaxattribute>
+<forbidwords></forbidwords>
+<allowwords></allowwords>
+<forbidfloat>1</forbidfloat>
+<requirelowestterms>0</requirelowestterms>
+<checkanswertype>0</checkanswertype>
+<options></options>
+</input>
+<prt>
+  <name>prt_ans1</name>
+  <value>1</value>
+  <autosimplify>1</autosimplify>
+  <feedbackstyle>1</feedbackstyle>
+  <feedbackvariables>
+    <text>sa: parsons_decode(ans1);
+keys: args(proof_flatten(sa));
+is_empty: emptyp(keys);
+asr: if is_empty then [1, sa] else proof_assessment(sa, [ta, tb]);
+pd: first(asr);
+has_d1: if is_empty then false else member("d1", keys);
+has_d2: if is_empty then false else member("d2", keys);
+has_d3: if is_empty then false else member("d3", keys);
+bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
+  </feedbackvariables>
+  <node>
+    <name>0</name>
+    <description>Empty submission</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>is_empty</sans>
+    <tans>true</tans>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>0</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ans1-1-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Nothing was submitted.</p>]]></text>
+    </truefeedback>
+    <falsenextnode>1</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-1-F</falseanswernote>
+  </node>
+  <node>
+    <name>1</name>
+    <description>Valid arrangement A or B</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>pd</sans>
+    <tans>0</tans>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ans1-2-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Correct: this is a valid proof.</p>]]></text>
+    </truefeedback>
+    <falsenextnode>2</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-2-F</falseanswernote>
+  </node>
+  <node>
+    <name>2</name>
+    <description>Distractor D1 used</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>has_d1</sans>
+    <tans>true</tans>
+    <truenextnode>3</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <trueanswernote>prt_ans1-3-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>The terms \(1/a^n\) are formed by multiplying by a constant factor: check the type of series.</p>]]></text>
+    </truefeedback>
+    <falsenextnode>3</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-3-F</falseanswernote>
+  </node>
+  <node>
+    <name>3</name>
+    <description>Distractor D2 used</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>has_d2</sans>
+    <tans>true</tans>
+    <truenextnode>4</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <trueanswernote>prt_ans1-4-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Recheck the common ratio, the ratio of consecutive terms.</p>]]></text>
+    </truefeedback>
+    <falsenextnode>4</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-4-F</falseanswernote>
+  </node>
+  <node>
+    <name>4</name>
+    <description>Distractor D3 used</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>has_d3</sans>
+    <tans>true</tans>
+    <truenextnode>5</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>1</truescore>
+    <trueanswernote>prt_ans1-5-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>Recheck the convergence condition for a geometric series.</p>]]></text>
+    </truefeedback>
+    <falsenextnode>5</falsenextnode>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ans1-5-F</falseanswernote>
+  </node>
+  <node>
+    <name>5</name>
+    <description>Wrong block set or wrong order</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>bad_set</sans>
+    <tans>true</tans>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>0</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ans1-6-T</trueanswernote>
+    <truefeedback format="html">
+      <text><![CDATA[<p>One or more statements do not belong to a valid proof, or the proof is incomplete or has the wrong number of statements.</p>]]></text>
+    </truefeedback>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falsenextnode>-1</falsenextnode>
+    <falseanswernote>prt_ans1-6-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>The order of the argument is wrong: the statements about the geometric series must follow one another, and the conclusion must come last.</p>]]></text>
+    </falsefeedback>
+  </node>
+</prt>
+<qtest>
+  <testcase>1</testcase>
+  <description>The model answers</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#parsons_answer(first(tans_p), second(tans_p))#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-2-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>2</testcase>
+  <description>Arrangement A</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#tA_s#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-2-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>3</testcase>
+  <description>Arrangement B</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#tB_s#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-2-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>4</testcase>
+  <description>D1 replaces S2</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_d1#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>5</testcase>
+  <description>D2 replaces S3</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_d2#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>6</testcase>
+  <description>D3 replaces S4</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_d3#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>7</testcase>
+  <description>Extra distractor</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_extra#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>8</testcase>
+  <description>S6 omitted</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_miss#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>9</testcase>
+  <description>S1 in the middle</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_mid#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-F</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>10</testcase>
+  <description>S6 not last</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_s6#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-F</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>11</testcase>
+  <description>S3 and S4 swapped</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#t_sw#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>0.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-6-F</expectedanswernote>
+  </expected>
+</qtest>
+</question>
+</quiz>
