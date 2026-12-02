@@ -1,7 +1,13 @@
-# Current plan — Default-for-testing/create_stack_introductory_university_level.xml
-
-A living description of what this question CURRENTLY is — not a
-history of how it got there (see the .md metadata file for that),
-and not necessarily the plan it started from, if that changed
-during authoring. Written once a session is approved and merged;
-empty until then.
+GOAL (non-negotiable): Construct (open-ended) two 2x2 real matrices A, B with no zero entries, det A = p, det B = q, and A+B singular. Tests understanding that det is not additive and how the cross term in det(A+B) works. Student task: construct.
+STRUCTURE (non-negotiable): One question, two matrix inputs (A, then B) stacked vertically, round parentheses, labelled "A =" and "B =". One combined grading of both inputs with five independent criteria (no follow-through needed: all are checked on the submitted matrices).
+RANDOMIZATION (negotiable): p, q distinct non-zero integers in -5..5 (so 10 values each, p≠q). Nothing else varies. The worked solution adapts to p, q.
+ANSWER TESTS (negotiable): Inputs accept exact real entries: integers, fractions, surds (sqrt(2), 1/sqrt(3), etc.), any expression that simplifies to an exact real number; reject decimals/floats, free symbols and complex numbers (i) as invalid input with a short message. Checks: (1) A has no zero entry (10%); (2) det A = p (20%); (3) B no zero entry (10%); (4) det B = q (20%); (5) det(A+B) = 0 (40%). Determinants compared with exact algebraic equivalence (so surd entries work). Each criterion scores independently, marks add up; no criterion blocks another. Full marks need all five. Teacher's answer: one worked pair for each p,q.
+FEEDBACK (negotiable): For each failed criterion a specific hint: "A has a zero entry" / "B has a zero entry"; for determinants: "det A = <computed value>, but it should be p" (same for B); for A+B: "A+B has determinant <value>, so it is not singular". Success gets a short confirmation per criterion. Likely mistakes: det(A)=det(B)=... swapped, i.e. A with det q and B with det p (told the determinant obtained, which exposes it); B = -A (A+B = 0 is singular but det B = p, so det B hint appears; also if p... fine). No silent marks. Worked solution: one systematic construction, e.g. pick any A with nonzero entries and det p; pick a singular S with nonzero entries (e.g. rank-one, rows proportional); set B = S − A, so A+B = S is singular; use det(S−A) = det S + det A − tr(adj(S)A) = p − tr(adj(S)A) to see that det B = q needs one linear condition on S, adjust S's scale to meet it, then check no entry is zero. Author works out a concrete family valid for all permitted p,q and displays the numbers with p, q substituted, and states that many other constructions are equally valid.
+PRT/QTEST SUGGESTIONS: Cases: a correct pair with integer entries; a correct pair with fractions; a correct pair with surd entries (e.g. sqrt(2)); a different correct construction; A has a zero entry only; B has a zero entry only; det A wrong only; det B wrong only; A+B nonsingular only (dets right); a decimal entry (rejected); a symbolic entry (rejected); entry with i (rejected); A=B... (both wrong dets, A+B nonsingular); B=-A. Tests must hold for all p,q: express expected pairs via p,q.
+REFERENCE POINTERS (optional):
+Authoring/Inputs/Matrix_input.md
+Authoring/Answer_Tests/Grading_recipes.md
+Authoring/Potential_response_trees.md
+Authoring/Inputs/Input_options.md
+CAS/Matrix.md
+ADDITIONAL LANGUAGES (optional): (none)
