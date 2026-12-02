@@ -128,3 +128,14 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: Two changes; keep the grading unchanged. (1) Round brackets: the matrix inputs show no brackets at all. Set the question-level matrix parentheses option (the question's "Matrix parentheses" option, value round brackets, not an input option) and delete the `lmxchar:"("` line from the question variables. Check with show_question that both matrices display with round brackets and that "A=" and the matrix stay on one line. (2) Worked solution: add the reasoning behind the construction, before the explicit A and B. Explain the idea: choose A and B with the same first column (c) and B's column negated, so that A+B has a zero first column and is therefore singular. Then explain how the second columns are chosen: A = (1, 6; 1, 6+p) has det (6+p)-6 = p, because the second column is the same 6 in the top row and the bottom entry is shifted by p. B = (-1, 6; -1, 6-q) has det -(6-q)+6 = q. Explain why 6 is used: it keeps every entry non-zero, since |p|,|q| ≤ 5 means 6+p and 6-q are never 0. Then show the check of det A, det B and A+B as now, and keep the note that other constructions are equally valid and that det is not additive. Use plain LaTeX with the values via {@...@}; verify with show_question.
 ```
 
+## Entry 11 — author · build round 5 (2026-12-02T18:26:57)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 2 attempt(s).
+Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Tests/Grading_recipes.md, CAS/Genuine_numbers_and_zero.md, Authoring/Potential_response_trees.md, Authoring/Inputs/Input_options.md, Authoring/CASText.md
+Deviations reported: Task item (1), question-level matrix parentheses: I could not do this. My output has no field for question-level options, and the question variables have no `lmxchar` line to delete. Round brackets need to be set in the question's "Matrix parentheses" option, outside these fields. I did not check how the matrices display, because I have no show_question tool. The only change is the worked-solution fix. A stray `\|q|\le 5\)` was leaving a maths delimiter open. It now reads `\(|q|\le 5\)`. The reasoning about the construction was already in the worked solution, so I left it as it was.
+```
+
