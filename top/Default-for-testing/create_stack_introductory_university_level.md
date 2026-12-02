@@ -67,3 +67,13 @@ Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Te
 Deviations reported: ANSWER TESTS (negotiable): removed the home-made nc_* helper functions as the Planner asked. Exactness is checked by the input validator and by listofvars in the PRT. Zero and determinant checks use radcan. I also dropped the empty and default input options.
 ```
 
+## Entry 5 — planner · review (2026-12-02T18:14:29)
+
+**Reference files fetched:**
+- (none)
+
+```text
+Review decision: REJECT (keep_draft=True, plan_changed=False)
+Feedback to Author: Fix the worked solution only. (1) The last line renders "\ne {3}=" with stray braces: write the sum as plain LaTeX, e.g. \(\det A+\det B = {@p+q@}\), so no literal braces are left. Check it with show_question. (2) Replace "because |p|\le 5 and |q|\le 5" with the actual values, e.g. "because the entries 1, 6, {@6+p@}, -1 and {@6-q@} are all non-zero, since |p|, |q| ≤ 5 and so 6+p and 6-q are never 0". Keep the grading unchanged.
+```
+
