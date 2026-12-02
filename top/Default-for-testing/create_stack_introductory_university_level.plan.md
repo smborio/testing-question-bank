@@ -1,24 +1,17 @@
-GOAL (non-negotiable): Construction task, introductory university linear algebra. The student constructs two 2x2 real matrices A and B with no zero entries, det A = p, det B = q, and A+B singular. It tests that the determinant is not additive and that a matrix can be built to meet several conditions at once. Any valid construction is accepted.
+GOAL: Construction task, introductory university linear algebra. The student constructs two 2x2 real matrices A and B with no zero entries, det A = p, det B = q, and A+B singular. It tests that the determinant is not additive and that a matrix can be built to meet several conditions at once. Any valid construction is accepted.
 
-STRUCTURE (non-negotiable): Two matrix inputs, A then B, stacked vertically with clear labels, round parentheses, compact validation feedback, usable on desktop and mobile. Both are graded together on five independent criteria: A has no zero entries 10%; det A = p 20%; B has no zero entries 10%; det B = q 20%; A+B singular 40%. Each criterion is scored independently of the others, so A+B singular is graded even if A or B has a zero entry or a wrong determinant.
+DESCRIPTION: One part with two matrix inputs (A then B), each a 2x2 grid with its label on the same line. Entries must be exact real numbers (integers, fractions, surds); a validator rejects letters and i.
 
-RANDOMIZATION (negotiable): p and q are distinct non-zero integers drawn from -5..5 (p is not equal to q).
+STRUCTURE: Two matrix inputs, A then B, graded together by one response tree on five independent criteria: A has no zero entries 10%; det A = p 20%; B has no zero entries 10%; det B = q 20%; A+B singular 40%. Each criterion is scored independently of the others. If any entry is not an exact real number, nothing is marked.
 
-ANSWER TESTS (negotiable): Entries may be integers, fractions or exact irrational expressions (surds) and anything that simplifies to an exact real number. Reject as invalid input: decimals, free symbols, complex entries. Zero-entry check: every entry of the matrix is non-zero after simplification. Determinants are compared exactly with p and q. Singularity: det(A+B) = 0 exactly. Full marks need the properties to hold, not a particular matrix.
+RANDOMIZATION: p and q are distinct non-zero integers drawn from -5..5.
 
-FEEDBACK (negotiable): No feedback at all for a criterion that is met. Only an unmet criterion produces a message.
-- A has a zero entry / B has a zero entry: a message saying that matrix has a zero entry.
-- det A is not p / det B is not q: a message stating the determinant the student actually obtained and the required value.
-- A+B not singular: a message stating that det(A+B) is not 0, with the value obtained.
-Silent marks: not allowed (each lost mark has a message).
-Worked solution (general feedback): one systematic construction, adapted to p and q. A = (1, 6; 1, 6+p) and B = (-1, 6; -1, 6-q). Then det A = (6+p) - 6 = p and det B = -(6-q) + 6 = q. A+B = (0, 12; 0, 12+p-q) has a zero first column, so it is singular. No entry is zero because |p| and |q| are at most 5. It states that other constructions and methods are equally valid.
+ANSWER TESTS: Entries are exact real numbers, checked by absence of free variables. Zero entries, determinants and det(A+B)=0 are checked exactly after radcan simplification. Full marks need the properties, not a particular matrix.
 
-PRT/QTEST SUGGESTIONS: Correct pair as in the worked solution. A correct pair with a fractional entry. A correct pair with a surd entry, for example A = (sqrt(2), sqrt(2); 1, 1+p/sqrt(2)), which has det p. A different valid construction. Each single failed criterion. Combinations of failures. Rejected inputs: a decimal, a symbolic entry, a complex entry. Tests must be written in terms of p and q so they stay valid for every allowed draw.
+FEEDBACK: Only an unmet criterion produces a message: a zero entry in A or B; the determinant obtained versus the required one; det(A+B) obtained, which is not 0. Worked solution: opposite first columns c and -c make A+B have a zero first column; second columns are chosen to give the determinants; explicit A = (1,6;1,6+p), B = (-1,6;-1,6-q), the checks, and a note that other constructions are valid and det is not additive. It shows only the drawn values.
 
-REFERENCE POINTERS (optional):
-Authoring/Inputs/Matrix_input.md
-Authoring/Answer_Tests/Grading_recipes.md
-Authoring/Inputs/Input_options.md
-CAS/Matrix.md
+IMPLEMENTATION NOTES: Round brackets need the question-level Matrix parentheses option, which the Author could not set; it is not confirmed how the matrices display. The route where entries are not exact real numbers has no test case, because the input validator blocks such entries first.
 
-ADDITIONAL LANGUAGES (optional): (none)
+KEYWORDS: determinant, singular matrix, 2x2 matrices, construction, non-additivity of determinant, linear algebra, first-year university
+
+QUALITY: 4. It works and teaches its point; round brackets are unconfirmed.
