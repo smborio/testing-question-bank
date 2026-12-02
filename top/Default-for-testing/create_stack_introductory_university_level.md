@@ -77,3 +77,13 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: Fix the worked solution only. (1) The last line renders "\ne {3}=" with stray braces: write the sum as plain LaTeX, e.g. \(\det A+\det B = {@p+q@}\), so no literal braces are left. Check it with show_question. (2) Replace "because |p|\le 5 and |q|\le 5" with the actual values, e.g. "because the entries 1, 6, {@6+p@}, -1 and {@6-q@} are all non-zero, since |p|, |q| ≤ 5 and so 6+p and 6-q are never 0". Keep the grading unchanged.
 ```
 
+## Entry 6 — students · confirmed findings (2026-12-02T18:14:34)
+
+**Reference files fetched:**
+- (none)
+
+```text
+{"student": "breaker", "variant": 1, "answers": {"ansA": "matrix([2,1],[1,1])", "ansB": "matrix([-1,-1],[1,-1])"}, "what_happened": "The worked solution says no entry is zero \"because |p|≤5 and |q|≤5\". It also writes \"≠ {3}\" with stray braces.", "why_wrong": "p and q are never defined, so the explanation is confusing. The braces look like a template leftover. This is minor."}
+{"student": "student", "variant": 1, "answers": {"ansA": "matrix([2,1],[1,1])", "ansB": "matrix([-1,-1],[1,-1])"}, "what_happened": "Marked correct, but the feedback includes a worked solution. It says 'No entry of A or B is zero because |p|≤5 and |q|≤5', and p and q are never defined. It also writes '{3}' for det A + det B.", "why_wrong": "The worked solution refers to undefined parameters p and q. This looks like leftover template text, and it is confusing. It also gives away a full answer, shown even to students who already got it right."}
+```
+
