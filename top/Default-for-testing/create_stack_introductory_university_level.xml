@@ -17,22 +17,12 @@
 [[feedback:prt_ansA]]]]></text>
 </questiontext>
 <questionvariables>
-<text><![CDATA[lmxchar:"(";
+<text>lmxchar:"(";
 validate_numeric(ex) := if listofvars(ex) = [] and freeof(%i, ev(ex, simp)) then "" else "Enter real numbers only: no letters and no i.";
 p: rand_with_prohib(-5,5,[0]);
 q: rand_with_prohib(-5,5,[0,p]);
 tA: matrix([1,6],[1,6+p]);
-tB: matrix([-1,6],[-1,6-q]);
-/* numcheck block */
-nc_check(nc_t) := block([nc_v, fpprec], fpprec: 60, nc_v: bfloat(ev(nc_t, simp)), if numberp(nc_v) then [true, true, is(abs(nc_v) < 1b-40)] else [false, false, false]);
-nc_safe(nc_t) := block([nc_r], nc_r: errcatch(nc_check(nc_t)),
-  if nc_r = [] then [false, false, false] else nc_r[1]);
-real_number_p(nc_t) := block([nc_c], nc_c: nc_safe(nc_t), nc_c[1] and nc_c[2]);
-exactly_zero_p(nc_t) := block([nc_c], nc_c: nc_safe(nc_t), nc_c[1] and nc_c[2] and nc_c[3]);
-equal_p(nc_x, nc_y) := exactly_zero_p(nc_x - nc_y);
-nc_cells(nc_m) := if matrixp(nc_m) then apply(append, args(nc_m)) else if listp(nc_m) then nc_m else [nc_m];
-all_real_p(nc_m) := every(real_number_p, nc_cells(nc_m));
-zero_vector_p(nc_u) := every(exactly_zero_p, nc_cells(nc_u));]]></text>
+tB: matrix([-1,6],[-1,6-q]);</text>
 </questionvariables>
 <generalfeedback format="html">
 <text><![CDATA[<p>One systematic construction: take \(A=\begin{pmatrix}1&6\\1&{@6+p@}\end{pmatrix}\) and \(B=\begin{pmatrix}-1&6\\-1&{@6-q@}\end{pmatrix}\).</p>
@@ -53,17 +43,17 @@ zero_vector_p(nc_u) := every(exactly_zero_p, nc_cells(nc_u));]]></text>
 <tans>tA</tans>
 <boxsize>4</boxsize>
 <forbidwords>inf,minf,infinity,und,ind</forbidwords>
-<insertstars>1</insertstars>
+<forbidfloat>1</forbidfloat>
+<options>validator:validate_numeric</options>
 <strictsyntax>1</strictsyntax>
+<insertstars>0</insertstars>
 <syntaxhint></syntaxhint>
 <syntaxattribute>0</syntaxattribute>
 <allowwords></allowwords>
-<forbidfloat>1</forbidfloat>
 <requirelowestterms>0</requirelowestterms>
 <checkanswertype>0</checkanswertype>
 <mustverify>1</mustverify>
 <showvalidation>1</showvalidation>
-<options></options>
 </input>
 <input>
 <name>ansB</name>
@@ -71,17 +61,17 @@ zero_vector_p(nc_u) := every(exactly_zero_p, nc_cells(nc_u));]]></text>
 <tans>tB</tans>
 <boxsize>4</boxsize>
 <forbidwords>inf,minf,infinity,und,ind</forbidwords>
-<insertstars>1</insertstars>
+<forbidfloat>1</forbidfloat>
+<options>validator:validate_numeric</options>
 <strictsyntax>1</strictsyntax>
+<insertstars>0</insertstars>
 <syntaxhint></syntaxhint>
 <syntaxattribute>0</syntaxattribute>
 <allowwords></allowwords>
-<forbidfloat>1</forbidfloat>
 <requirelowestterms>0</requirelowestterms>
 <checkanswertype>0</checkanswertype>
 <mustverify>1</mustverify>
 <showvalidation>1</showvalidation>
-<options></options>
 </input>
 <prt>
   <name>prt_ansA</name>
@@ -89,15 +79,17 @@ zero_vector_p(nc_u) := every(exactly_zero_p, nc_cells(nc_u));]]></text>
   <autosimplify>1</autosimplify>
   <feedbackstyle>1</feedbackstyle>
   <feedbackvariables>
-    <text>numerico: all_real_p(ansA) and all_real_p(ansB);
-nzA: if numerico then every(lambda([t],not exactly_zero_p(t)), nc_cells(ansA)) else false;
-nzB: if numerico then every(lambda([t],not exactly_zero_p(t)), nc_cells(ansB)) else false;
-okA: if numerico then equal_p(determinant(ansA), p) else false;
-okB: if numerico then equal_p(determinant(ansB), q) else false;
-okS: if numerico then exactly_zero_p(determinant(ansA+ansB)) else false;
-dAv: if numerico then radcan(determinant(ansA)) else 0;
-dBv: if numerico then radcan(determinant(ansB)) else 0;
-dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
+    <text>eA: flatten(args(ansA));
+eB: flatten(args(ansB));
+numerico: is(listofvars([eA,eB]) = []);
+nzA: every(lambda([t], is(radcan(t) # 0)), eA);
+nzB: every(lambda([t], is(radcan(t) # 0)), eB);
+dAv: radcan(determinant(ansA));
+dBv: radcan(determinant(ansB));
+dSv: radcan(determinant(ansA+ansB));
+okA: is(radcan(dAv-p) = 0);
+okB: is(radcan(dBv-q) = 0);
+okS: is(dSv = 0);</text>
   </feedbackvariables>
   <node>
     <name>0</name>
@@ -216,6 +208,24 @@ dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
 </prt>
 <qtest>
   <testcase>1</testcase>
+  <description>The model answers</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#tA#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#tB#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-T</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>2</testcase>
   <description>Model answer</description>
   <testinput>
     <name>ansA</name>
@@ -225,10 +235,15 @@ dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
     <name>ansB</name>
     <value>CT:{#tB#}</value>
   </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-T</expectedanswernote>
+  </expected>
 </qtest>
-
 <qtest>
-  <testcase>2</testcase>
+  <testcase>3</testcase>
   <description>Fractional entries</description>
   <testinput>
     <name>ansA</name>
@@ -238,10 +253,15 @@ dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
     <name>ansB</name>
     <value>CT:{#matrix([-1/2,12],[-1/2,12-2*q])#}</value>
   </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-T</expectedanswernote>
+  </expected>
 </qtest>
-
 <qtest>
-  <testcase>3</testcase>
+  <testcase>4</testcase>
   <description>Surd entries</description>
   <testinput>
     <name>ansA</name>
@@ -251,10 +271,15 @@ dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
     <name>ansB</name>
     <value>CT:{#matrix([-sqrt(2),sqrt(2)],[-1,1-q/sqrt(2)])#}</value>
   </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-T</expectedanswernote>
+  </expected>
 </qtest>
-
 <qtest>
-  <testcase>4</testcase>
+  <testcase>5</testcase>
   <description>Zero entries and wrong determinants</description>
   <testinput>
     <name>ansA</name>
@@ -264,19 +289,95 @@ dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
     <name>ansB</name>
     <value>CT:{#matrix([1,1],[1,1])#}</value>
   </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>0.3000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-F</expectedanswernote>
+  </expected>
 </qtest>
-
 <qtest>
-  <testcase>5</testcase>
-  <description>Right A, wrong B</description>
+  <testcase>6</testcase>
+  <description>ansA: its model answer with one entry off (tried by the build)</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#ev(tA + ematrix(length(tA), length(transpose(tA)), 1, 1, 1), simp)#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#tB#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>0.4000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-F</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>7</testcase>
+  <description>ansA: a letter in every cell (tried by the build)</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#ev(tA + w*(tA-tA+1), simp)#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#tB#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore></expectedscore>
+    <expectedpenalty></expectedpenalty>
+    <expectedanswernote>NULL</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>8</testcase>
+  <description>ansB: its model answer with one entry off (tried by the build)</description>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#ev(tB + ematrix(length(tB), length(transpose(tB)), 1, 1, 1), simp)#}</value>
+  </testinput>
   <testinput>
     <name>ansA</name>
     <value>CT:{#tA#}</value>
   </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore>0.3000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ansA-6-F</expectedanswernote>
+  </expected>
+</qtest>
+<qtest>
+  <testcase>9</testcase>
+  <description>ansB: a letter in every cell (tried by the build)</description>
   <testinput>
     <name>ansB</name>
-    <value>CT:{#matrix([2,1],[1,2])#}</value>
+    <value>CT:{#ev(tB + w*(tB-tB+1), simp)#}</value>
   </testinput>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#tA#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ansA</name>
+    <expectedscore></expectedscore>
+    <expectedpenalty></expectedpenalty>
+    <expectedanswernote>NULL</expectedanswernote>
+  </expected>
 </qtest>
+
+<deployedseed>1</deployedseed>
+<deployedseed>2</deployedseed>
+<deployedseed>3</deployedseed>
+<deployedseed>4</deployedseed>
+<deployedseed>5</deployedseed>
+<deployedseed>6</deployedseed>
+<deployedseed>7</deployedseed>
+<deployedseed>8</deployedseed>
+<deployedseed>9</deployedseed>
+<deployedseed>10</deployedseed>
 </question>
 </quiz>

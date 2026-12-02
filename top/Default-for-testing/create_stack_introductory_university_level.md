@@ -56,3 +56,14 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: prt_ansA did not run on any variant, even for the model answer. Suspect the home-made helper functions (nc_check, real_number_p, exactly_zero_p, nc_cells, all_real_p) in the question variables; they are long and the whole tree depends on them. Remove them. Check "exact real number" with simple built-in tests: no free variables (listofvars of each entry is []) and no %i. Check "zero" by simplifying with radcan (or ratsimp) and comparing to 0. Compute the five checks directly in the feedback variables, e.g. entries via flatten(args(ansA)). Keep the five independent criteria with scores 0.1, 0.2, 0.1, 0.2, 0.4, and the messages as they are. Make sure the model answer gets full marks on every variant.
 ```
 
+## Entry 4 — author · build round 2 (2026-12-02T18:13:38)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 1 attempt(s).
+Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Tests/Grading_recipes.md, CAS/Genuine_numbers_and_zero.md, Authoring/Potential_response_trees.md, Authoring/Inputs/Input_options.md
+Deviations reported: ANSWER TESTS (negotiable): removed the home-made nc_* helper functions as the Planner asked. Exactness is checked by the input validator and by listofvars in the PRT. Zero and determinant checks use radcan. I also dropped the empty and default input options.
+```
+
