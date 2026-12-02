@@ -107,3 +107,14 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: Three presentation changes only; keep the grading unchanged. (1) Delete the whole sentence "Entries may be integers, fractions or exact expressions such as \(\sqrt{2}\), but not decimals. Any valid construction is accepted." from the question text. (2) Put the label and its matrix input on the same line, with no line break: wrap each in a flex container, e.g. <div style="display:flex; align-items:center; gap:0.5em;"><div>\(A=\)</div><div>[[input:ansA]]</div></div>, and the same for B. Keep each [[validation:...]] directly below its matrix (inside or right after the row), compact. It must also work on mobile. (3) Matrices must display with round brackets: set the matrix input option for round parentheses on both inputs (the matrixparens input option with value "(" ), since the lmxchar variable only changes Maxima display, not the input box. Check with show_question that the brackets are round and that "A=" and the matrix are on one line.
 ```
 
+## Entry 9 — author · build round 4 (2026-12-02T18:19:29)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 2 attempt(s).
+Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Tests/Grading_recipes.md, CAS/Matrix.md, Authoring/Potential_response_trees.md, CAS/Genuine_numbers_and_zero.md, Authoring/Inputs/Input_options.md, Topics/LinearAlgebra/Matrix-Calculations/Matrices_find-det-2-2, open:linear-algebra/STACK-for-Linear-Algebra/Finding-the-determinant-adjoint-and-inverse-of-a-matrix
+Deviations reported: Task item (3), negotiable: I removed `matrixparens:(` from both inputs. This build rejects it ("This input does not support the option 'matrixparens'"). Round brackets rely on the question-level `lmxchar:"("`, which is already set. The sentence about entries that the task asked me to delete is already absent from the question text.
+```
+

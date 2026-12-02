@@ -11,9 +11,10 @@
 <li>\(\det A = {@p@}\) and \(\det B = {@q@}\),</li>
 <li>\(A+B\) is singular.</li>
 </ul>
-<p>Entries may be integers, fractions or exact expressions such as \(\sqrt{2}\), but not decimals. Any valid construction is accepted.</p>
-<p>\(A=\) [[input:ansA]] [[validation:ansA]]</p>
-<p>\(B=\) [[input:ansB]] [[validation:ansB]]</p>
+<div style="display:flex; align-items:center; gap:0.5em;"><div>\(A=\)</div><div>[[input:ansA]]</div></div>
+<div>[[validation:ansA]]</div>
+<div style="display:flex; align-items:center; gap:0.5em;"><div>\(B=\)</div><div>[[input:ansB]]</div></div>
+<div>[[validation:ansB]]</div>
 [[feedback:prt_ansA]]]]></text>
 </questiontext>
 <questionvariables>
