@@ -46,3 +46,13 @@ STACK API check: did NOT pass (author_failed) after 3 attempt(s).
 Retriever gave the Author: Authoring/Potential_response_trees.md, Authoring/Answer_Tests/Numerical.md, CAS/Genuine_numbers_and_zero.md, Templates/Parsons-Proof/Parsons-proof-iff-feedback, open:linear-algebra/STACK-for-Linear-Algebra/Finding-the-determinant-of-a-matrix, Authoring/Inputs/Matrix_input.md, Authoring/Inputs/Input_options.md, Authoring/Answer_Tests/Grading_recipes.md, Features/input-type-sample-questions/Matrix, CAS/Matrix.md
 ```
 
+## Entry 3 — planner · review (2026-12-02T18:11:40)
+
+**Reference files fetched:**
+- (none)
+
+```text
+Review decision: REJECT (keep_draft=True, plan_changed=False)
+Feedback to Author: prt_ansA did not run on any variant, even for the model answer. Suspect the home-made helper functions (nc_check, real_number_p, exactly_zero_p, nc_cells, all_real_p) in the question variables; they are long and the whole tree depends on them. Remove them. Check "exact real number" with simple built-in tests: no free variables (listofvars of each entry is []) and no %i. Check "zero" by simplifying with radcan (or ratsimp) and comparing to 0. Compute the five checks directly in the feedback variables, e.g. entries via flatten(args(ansA)). Keep the five independent criteria with scores 0.1, 0.2, 0.1, 0.2, 0.4, and the messages as they are. Make sure the model answer gets full marks on every variant.
+```
+
