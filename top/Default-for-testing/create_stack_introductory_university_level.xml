@@ -27,8 +27,8 @@ tB: matrix([-1,6],[-1,6-q]);</text>
 <generalfeedback format="html">
 <text><![CDATA[<p>One systematic construction: take \(A=\begin{pmatrix}1&6\\1&{@6+p@}\end{pmatrix}\) and \(B=\begin{pmatrix}-1&6\\-1&{@6-q@}\end{pmatrix}\).</p>
 <p>Then \(\det A = 1\cdot({@6+p@}) - 6\cdot 1 = {@p@}\) and \(\det B = (-1)\cdot({@6-q@}) - 6\cdot(-1) = {@q@}\).</p>
-<p>The sum is \(A+B=\begin{pmatrix}0&12\\0&{@12+p-q@}\end{pmatrix}\). Its first column is zero, so \(\det(A+B)=0\) and it is singular. No entry of \(A\) or \(B\) is zero because \(|p|\le 5\) and \(|q|\le 5\).</p>
-<p>Other constructions and methods are equally valid. This shows that the determinant is not additive: \(\det(A+B)=0\ne {@p+q@}=\det A+\det B\).</p>]]></text>
+<p>The sum is \(A+B=\begin{pmatrix}0&12\\0&{@12+p-q@}\end{pmatrix}\). Its first column is zero, so \(\det(A+B)=0\) and it is singular. The entries \(1\), \(6\), \({@6+p@}\), \(-1\) and \({@6-q@}\) are all non-zero, so no entry of \(A\) or \(B\) is zero.</p>
+<p>Other constructions and methods are equally valid. This shows that the determinant is not additive in general: here \(\det(A+B)=0\), while \(\det A+\det B = {@p+q@}\).</p>]]></text>
 </generalfeedback>
 <specificfeedback format="html">
   <text></text>

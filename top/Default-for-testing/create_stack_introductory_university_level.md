@@ -87,3 +87,13 @@ Feedback to Author: Fix the worked solution only. (1) The last line renders "\ne
 {"student": "student", "variant": 1, "answers": {"ansA": "matrix([2,1],[1,1])", "ansB": "matrix([-1,-1],[1,-1])"}, "what_happened": "Marked correct, but the feedback includes a worked solution. It says 'No entry of A or B is zero because |p|≤5 and |q|≤5', and p and q are never defined. It also writes '{3}' for det A + det B.", "why_wrong": "The worked solution refers to undefined parameters p and q. This looks like leftover template text, and it is confusing. It also gives away a full answer, shown even to students who already got it right."}
 ```
 
+## Entry 7 — author · build round 3 (2026-12-02T18:15:42)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 1 attempt(s).
+Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Tests/Grading_recipes.md, CAS/Genuine_numbers_and_zero.md, Authoring/Potential_response_trees.md, Authoring/Inputs/Input_options.md
+```
+
