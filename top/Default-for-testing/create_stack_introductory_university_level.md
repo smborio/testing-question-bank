@@ -36,3 +36,13 @@ Worked solution (general feedback): one systematic construction, adapted to p an
 PRT/QTEST SUGGESTIONS: Correct pair as in the worked solution. A correct pair with a fractional entry. A correct pair with a surd entry, for example A = (sqrt(2), sqrt(2); 1, 1+p/sqrt(2)), which has det p. A different valid construction. Each single failed criterion. Combinations of failures. Rejected inputs: a decimal, a symbolic entry, a complex entry. Tests must be written in terms of p and q so they stay valid for every allowed draw.
 ```
 
+## Entry 2 — author · build round 1 (2026-12-02T18:10:13)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: did NOT pass (author_failed) after 3 attempt(s).
+Retriever gave the Author: Authoring/Potential_response_trees.md, Authoring/Answer_Tests/Numerical.md, CAS/Genuine_numbers_and_zero.md, Templates/Parsons-Proof/Parsons-proof-iff-feedback, open:linear-algebra/STACK-for-Linear-Algebra/Finding-the-determinant-of-a-matrix, Authoring/Inputs/Matrix_input.md, Authoring/Inputs/Input_options.md, Authoring/Answer_Tests/Grading_recipes.md, Features/input-type-sample-questions/Matrix, CAS/Matrix.md
+```
+

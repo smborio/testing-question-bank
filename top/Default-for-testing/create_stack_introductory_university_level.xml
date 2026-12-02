@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="stack">
+<name>
+<text>Create stack introductory university level</text>
+</name>
+<questiontext format="html">
+<text><![CDATA[<p>Construct two \(2\times 2\) real matrices \(A\) and \(B\) such that</p>
+<ul>
+<li>no entry of \(A\) and no entry of \(B\) is zero,</li>
+<li>\(\det A = {@p@}\) and \(\det B = {@q@}\),</li>
+<li>\(A+B\) is singular.</li>
+</ul>
+<p>Entries may be integers, fractions or exact expressions such as \(\sqrt{2}\), but not decimals. Any valid construction is accepted.</p>
+<p>\(A=\) [[input:ansA]] [[validation:ansA]]</p>
+<p>\(B=\) [[input:ansB]] [[validation:ansB]]</p>
+[[feedback:prt_ansA]]]]></text>
+</questiontext>
+<questionvariables>
+<text><![CDATA[lmxchar:"(";
+validate_numeric(ex) := if listofvars(ex) = [] and freeof(%i, ev(ex, simp)) then "" else "Enter real numbers only: no letters and no i.";
+p: rand_with_prohib(-5,5,[0]);
+q: rand_with_prohib(-5,5,[0,p]);
+tA: matrix([1,6],[1,6+p]);
+tB: matrix([-1,6],[-1,6-q]);
+/* numcheck block */
+nc_check(nc_t) := block([nc_v, fpprec], fpprec: 60, nc_v: bfloat(ev(nc_t, simp)), if numberp(nc_v) then [true, true, is(abs(nc_v) < 1b-40)] else [false, false, false]);
+nc_safe(nc_t) := block([nc_r], nc_r: errcatch(nc_check(nc_t)),
+  if nc_r = [] then [false, false, false] else nc_r[1]);
+real_number_p(nc_t) := block([nc_c], nc_c: nc_safe(nc_t), nc_c[1] and nc_c[2]);
+exactly_zero_p(nc_t) := block([nc_c], nc_c: nc_safe(nc_t), nc_c[1] and nc_c[2] and nc_c[3]);
+equal_p(nc_x, nc_y) := exactly_zero_p(nc_x - nc_y);
+nc_cells(nc_m) := if matrixp(nc_m) then apply(append, args(nc_m)) else if listp(nc_m) then nc_m else [nc_m];
+all_real_p(nc_m) := every(real_number_p, nc_cells(nc_m));
+zero_vector_p(nc_u) := every(exactly_zero_p, nc_cells(nc_u));]]></text>
+</questionvariables>
+<generalfeedback format="html">
+<text><![CDATA[<p>One systematic construction: take \(A=\begin{pmatrix}1&6\\1&{@6+p@}\end{pmatrix}\) and \(B=\begin{pmatrix}-1&6\\-1&{@6-q@}\end{pmatrix}\).</p>
+<p>Then \(\det A = 1\cdot({@6+p@}) - 6\cdot 1 = {@p@}\) and \(\det B = (-1)\cdot({@6-q@}) - 6\cdot(-1) = {@q@}\).</p>
+<p>The sum is \(A+B=\begin{pmatrix}0&12\\0&{@12+p-q@}\end{pmatrix}\). Its first column is zero, so \(\det(A+B)=0\) and it is singular. No entry of \(A\) or \(B\) is zero because \(|p|\le 5\) and \(|q|\le 5\).</p>
+<p>Other constructions and methods are equally valid. This shows that the determinant is not additive: \(\det(A+B)=0\ne {@p+q@}=\det A+\det B\).</p>]]></text>
+</generalfeedback>
+<specificfeedback format="html">
+  <text></text>
+</specificfeedback>
+<questionnote format="moodle_auto_format">
+<text>\(p={@p@}, q={@q@}\)</text>
+</questionnote>
+<penalty>0</penalty>
+<input>
+<name>ansA</name>
+<type>matrix</type>
+<tans>tA</tans>
+<boxsize>4</boxsize>
+<forbidwords>inf,minf,infinity,und,ind</forbidwords>
+<insertstars>1</insertstars>
+<strictsyntax>1</strictsyntax>
+<syntaxhint></syntaxhint>
+<syntaxattribute>0</syntaxattribute>
+<allowwords></allowwords>
+<forbidfloat>1</forbidfloat>
+<requirelowestterms>0</requirelowestterms>
+<checkanswertype>0</checkanswertype>
+<mustverify>1</mustverify>
+<showvalidation>1</showvalidation>
+<options></options>
+</input>
+<input>
+<name>ansB</name>
+<type>matrix</type>
+<tans>tB</tans>
+<boxsize>4</boxsize>
+<forbidwords>inf,minf,infinity,und,ind</forbidwords>
+<insertstars>1</insertstars>
+<strictsyntax>1</strictsyntax>
+<syntaxhint></syntaxhint>
+<syntaxattribute>0</syntaxattribute>
+<allowwords></allowwords>
+<forbidfloat>1</forbidfloat>
+<requirelowestterms>0</requirelowestterms>
+<checkanswertype>0</checkanswertype>
+<mustverify>1</mustverify>
+<showvalidation>1</showvalidation>
+<options></options>
+</input>
+<prt>
+  <name>prt_ansA</name>
+  <value>1</value>
+  <autosimplify>1</autosimplify>
+  <feedbackstyle>1</feedbackstyle>
+  <feedbackvariables>
+    <text>numerico: all_real_p(ansA) and all_real_p(ansB);
+nzA: if numerico then every(lambda([t],not exactly_zero_p(t)), nc_cells(ansA)) else false;
+nzB: if numerico then every(lambda([t],not exactly_zero_p(t)), nc_cells(ansB)) else false;
+okA: if numerico then equal_p(determinant(ansA), p) else false;
+okB: if numerico then equal_p(determinant(ansB), q) else false;
+okS: if numerico then exactly_zero_p(determinant(ansA+ansB)) else false;
+dAv: if numerico then radcan(determinant(ansA)) else 0;
+dBv: if numerico then radcan(determinant(ansB)) else 0;
+dSv: if numerico then radcan(determinant(ansA+ansB)) else 0;</text>
+  </feedbackvariables>
+  <node>
+    <name>0</name>
+    <description>All entries exact real numbers</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>numerico</sans>
+    <tans>true</tans>
+    <truenextnode>1</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>=</truescoremode>
+    <truescore>0</truescore>
+    <trueanswernote>prt_ansA-1-T</trueanswernote>
+    <falsescoremode>=</falsescoremode>
+    <falsescore>0</falsescore>
+    <falsenextnode>-1</falsenextnode>
+    <falseanswernote>prt_ansA-1-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>Every entry must be an exact real number (integers, fractions, surds); no symbols or complex numbers. Nothing could be marked.</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>1</name>
+    <description>A has no zero entry</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>nzA</sans>
+    <tans>true</tans>
+    <truenextnode>2</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>+</truescoremode>
+    <truescore>0.1</truescore>
+    <trueanswernote>prt_ansA-2-T</trueanswernote>
+    <falsenextnode>2</falsenextnode>
+    <falsescoremode>+</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ansA-2-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>\(A\) has a zero entry.</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>2</name>
+    <description>det A = p</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>okA</sans>
+    <tans>true</tans>
+    <truenextnode>3</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>+</truescoremode>
+    <truescore>0.2</truescore>
+    <trueanswernote>prt_ansA-3-T</trueanswernote>
+    <falsenextnode>3</falsenextnode>
+    <falsescoremode>+</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ansA-3-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>\(\det A = {@dAv@}\), but it must be \({@p@}\).</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>3</name>
+    <description>B has no zero entry</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>nzB</sans>
+    <tans>true</tans>
+    <truenextnode>4</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>+</truescoremode>
+    <truescore>0.1</truescore>
+    <trueanswernote>prt_ansA-4-T</trueanswernote>
+    <falsenextnode>4</falsenextnode>
+    <falsescoremode>+</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ansA-4-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>\(B\) has a zero entry.</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>4</name>
+    <description>det B = q</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>okB</sans>
+    <tans>true</tans>
+    <truenextnode>5</truenextnode>
+    <quiet>0</quiet>
+    <truescoremode>+</truescoremode>
+    <truescore>0.2</truescore>
+    <trueanswernote>prt_ansA-5-T</trueanswernote>
+    <falsenextnode>5</falsenextnode>
+    <falsescoremode>+</falsescoremode>
+    <falsescore>0</falsescore>
+    <falseanswernote>prt_ansA-5-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>\(\det B = {@dBv@}\), but it must be \({@q@}\).</p>]]></text>
+    </falsefeedback>
+  </node>
+  <node>
+    <name>5</name>
+    <description>A+B singular</description>
+    <answertest>AlgEquiv</answertest>
+    <sans>okS</sans>
+    <tans>true</tans>
+    <quiet>0</quiet>
+    <truescoremode>+</truescoremode>
+    <truescore>0.4</truescore>
+    <truenextnode>-1</truenextnode>
+    <trueanswernote>prt_ansA-6-T</trueanswernote>
+    <falsescoremode>+</falsescoremode>
+    <falsescore>0</falsescore>
+    <falsenextnode>-1</falsenextnode>
+    <falseanswernote>prt_ansA-6-F</falseanswernote>
+    <falsefeedback format="html">
+      <text><![CDATA[<p>\(\det(A+B) = {@dSv@}\), not \(0\), so \(A+B\) is not singular.</p>]]></text>
+    </falsefeedback>
+  </node>
+</prt>
+<qtest>
+  <testcase>1</testcase>
+  <description>Model answer</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#tA#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#tB#}</value>
+  </testinput>
+</qtest>
+
+<qtest>
+  <testcase>2</testcase>
+  <description>Fractional entries</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#matrix([1/2,12],[1/2,12+2*p])#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#matrix([-1/2,12],[-1/2,12-2*q])#}</value>
+  </testinput>
+</qtest>
+
+<qtest>
+  <testcase>3</testcase>
+  <description>Surd entries</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#matrix([sqrt(2),sqrt(2)],[1,1+p/sqrt(2)])#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#matrix([-sqrt(2),sqrt(2)],[-1,1-q/sqrt(2)])#}</value>
+  </testinput>
+</qtest>
+
+<qtest>
+  <testcase>4</testcase>
+  <description>Zero entries and wrong determinants</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#matrix([1,0],[0,p])#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#matrix([1,1],[1,1])#}</value>
+  </testinput>
+</qtest>
+
+<qtest>
+  <testcase>5</testcase>
+  <description>Right A, wrong B</description>
+  <testinput>
+    <name>ansA</name>
+    <value>CT:{#tA#}</value>
+  </testinput>
+  <testinput>
+    <name>ansB</name>
+    <value>CT:{#matrix([2,1],[1,2])#}</value>
+  </testinput>
+</qtest>
+</question>
+</quiz>
