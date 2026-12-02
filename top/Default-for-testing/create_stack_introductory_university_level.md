@@ -149,3 +149,13 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: Rewrite the worked solution only; keep the grading, inputs and question text unchanged. (1) Everywhere the solution shows the letters p or q, show the drawn values with {@p@} and {@q@}, and use {@6+p@} and {@6-q@} for those sums. Write every determinant calculation with numbers, e.g. \((@6+p@)-6={@p@}\) in plain LaTeX with {@...@}. (2) Do not reveal how the question is randomised. Remove all mention of the range of p and q, of |p|<=5 or |q|<=5, and of p and q being distinct or non-zero. Do not describe p and q as parameters or general symbols. (3) Justify the choice of 6 with the actual values only: "the entries 1, 6, {@6+p@}, -1 and {@6-q@} are all non-zero, so neither matrix has a zero entry". Do not say why 6 was picked in terms of a range. (4) Keep the idea: A and B have opposite first columns c and -c, so A+B has a zero first column and is singular. Then give the second columns, the explicit A and B, the checks of det A, det B and A+B, and the note that other constructions are equally valid and that det is not additive (det(A+B)=0 while det A + det B = {@p+q@}). Use only the values for this variant. Check with show_question on two variants that no literal p or q and no range appears.
 ```
 
+## Entry 13 — author · build round 6 (2026-12-02T18:33:27)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 1 attempt(s).
+Retriever gave the Author: Authoring/Inputs/Matrix_input.md, Authoring/Answer_Tests/Grading_recipes.md, CAS/Matrix.md, Authoring/Potential_response_trees.md, CAS/Genuine_numbers_and_zero.md
+```
+

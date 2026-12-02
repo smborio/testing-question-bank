@@ -26,10 +26,10 @@ tB: matrix([-1,6],[-1,6-q]);</text>
 </questionvariables>
 <generalfeedback format="html">
 <text><![CDATA[<p>Idea: give \(A\) and \(B\) opposite first columns, \(c\) in \(A\) and \(-c\) in \(B\). Then \(A+B\) has a zero first column, so it is singular. It remains to choose the second columns so that the determinants are \({@p@}\) and \({@q@}\).</p>
-<p>Take \(c=\begin{pmatrix}1\\1\end{pmatrix}\). For \(A\), use the second column with \(6\) in the top row and \(6+p\) in the bottom row. Its determinant is \((6+p)-6=p\), because the bottom entry is the top entry shifted by \(p\). For \(B\), use the second column with \(6\) on top and \(6-q\) below. Its determinant is \(-(6-q)+6=q\). The number \(6\) keeps every entry non-zero: since \(|p|\le 5\) and \(|q|\le 5\), neither \(6+p\) nor \(6-q\) can be \(0\).</p>
+<p>Take \(c=\begin{pmatrix}1\\1\end{pmatrix}\). For \(A\), use the second column with \(6\) in the top row and \({@6+p@}\) in the bottom row. Its determinant is \(({@6+p@})-6={@p@}\). For \(B\), use the second column with \(6\) on top and \({@6-q@}\) below. Its determinant is \(-({@6-q@})+6={@q@}\). The entries \(1\), \(6\), \({@6+p@}\), \(-1\) and \({@6-q@}\) are all non-zero, so neither matrix has a zero entry.</p>
 <p>One systematic construction: take \(A=\begin{pmatrix}1&6\\1&{@6+p@}\end{pmatrix}\) and \(B=\begin{pmatrix}-1&6\\-1&{@6-q@}\end{pmatrix}\).</p>
 <p>Then \(\det A = 1\cdot({@6+p@}) - 6\cdot 1 = {@p@}\) and \(\det B = (-1)\cdot({@6-q@}) - 6\cdot(-1) = {@q@}\).</p>
-<p>The sum is \(A+B=\begin{pmatrix}0&12\\0&{@12+p-q@}\end{pmatrix}\). Its first column is zero, so \(\det(A+B)=0\) and it is singular. The entries \(1\), \(6\), \({@6+p@}\), \(-1\) and \({@6-q@}\) are all non-zero, so no entry of \(A\) or \(B\) is zero.</p>
+<p>The sum is \(A+B=\begin{pmatrix}0&12\\0&{@12+p-q@}\end{pmatrix}\). Its first column is zero, so \(\det(A+B)=0\) and it is singular.</p>
 <p>Other constructions and methods are equally valid. This shows that the determinant is not additive in general: here \(\det(A+B)=0\), while \(\det A+\det B = {@p+q@}\).</p>]]></text>
 </generalfeedback>
 <specificfeedback format="html">
