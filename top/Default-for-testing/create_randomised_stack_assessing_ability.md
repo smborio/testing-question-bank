@@ -204,3 +204,14 @@ PRT/QTEST SUGGESTIONS: Tests, all on the Parsons input, built from the teacher's
  11. Empty answer -> 0.
 ```
 
+## Entry 11 — author · build round 1 (2026-12-03T10:29:19)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 2 attempt(s).
+Retriever gave the Author: Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, Templates/Parsons-Proof/Parsons-proof-template, Features/Parsons/irrational-power-irrational_illustrates_re-use_of_strings, Authoring/CASText.md, Specialist_tools/Drag_and_drop/Parsons.md, Templates/Parsons-Proof/questions-ft-Parsons-proofs-1-Minimal, Features/Parsons/log-two-three-irrational, Specialist_tools/Drag_and_drop/Proof_assessment.md
+Deviations reported: The build changed `stack_include_contrib("f.mac")` to `stack_include("contribl://f.mac")`: the same library, from the server's own STACK.
+```
+

@@ -9,7 +9,7 @@
 <p>Drag the statements into a valid order. Some statements do not belong to a correct proof, so leave those out.</p>
 [[parsons input="ans1"]]
 {# enc #}
-[[/parsons]]
+[[/parsons ]]
 <p>[[input:ans1]] [[validation:ans1]]</p>
 [[feedback:prt_ans1]]]]></text>
 </questiontext>
@@ -212,20 +212,6 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
 </prt>
 <qtest>
   <testcase>1</testcase>
-  <description>The model answers</description>
-  <testinput>
-    <name>ans1</name>
-    <value>CT:{#parsons_answer(first(tans_p), second(tans_p))#}</value>
-  </testinput>
-  <expected>
-    <name>prt_ans1</name>
-    <expectedscore>1.0000000</expectedscore>
-    <expectedpenalty>0.0000000</expectedpenalty>
-    <expectedanswernote>prt_ans1-2-T</expectedanswernote>
-  </expected>
-</qtest>
-<qtest>
-  <testcase>2</testcase>
   <description>Arrangement A</description>
   <testinput>
     <name>ans1</name>
@@ -238,8 +224,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-2-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>3</testcase>
+  <testcase>2</testcase>
   <description>Arrangement B</description>
   <testinput>
     <name>ans1</name>
@@ -252,8 +239,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-2-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>4</testcase>
+  <testcase>3</testcase>
   <description>D1 replaces S2</description>
   <testinput>
     <name>ans1</name>
@@ -266,8 +254,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>5</testcase>
+  <testcase>4</testcase>
   <description>D2 replaces S3</description>
   <testinput>
     <name>ans1</name>
@@ -280,8 +269,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>6</testcase>
+  <testcase>5</testcase>
   <description>D3 replaces S4</description>
   <testinput>
     <name>ans1</name>
@@ -294,8 +284,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>7</testcase>
+  <testcase>6</testcase>
   <description>Extra distractor</description>
   <testinput>
     <name>ans1</name>
@@ -308,8 +299,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>8</testcase>
+  <testcase>7</testcase>
   <description>S6 omitted</description>
   <testinput>
     <name>ans1</name>
@@ -322,8 +314,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-T</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>9</testcase>
+  <testcase>8</testcase>
   <description>S1 in the middle</description>
   <testinput>
     <name>ans1</name>
@@ -336,8 +329,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-F</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>10</testcase>
+  <testcase>9</testcase>
   <description>S6 not last</description>
   <testinput>
     <name>ans1</name>
@@ -350,8 +344,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-F</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>11</testcase>
+  <testcase>10</testcase>
   <description>S3 and S4 swapped</description>
   <testinput>
     <name>ans1</name>
@@ -364,8 +359,9 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-F</expectedanswernote>
   </expected>
 </qtest>
+
 <qtest>
-  <testcase>12</testcase>
+  <testcase>11</testcase>
   <description>ans1: its last two blocks swapped (tried by the build)</description>
   <testinput>
     <name>ans1</name>
@@ -378,5 +374,30 @@ bad_set: is(has_d1 or has_d2 or has_d3 or length(keys)#6);</text>
     <expectedanswernote>prt_ans1-6-F</expectedanswernote>
   </expected>
 </qtest>
+<qtest>
+  <testcase>12</testcase>
+  <description>The model answers</description>
+  <testinput>
+    <name>ans1</name>
+    <value>CT:{#parsons_answer(first(tans_p), second(tans_p))#}</value>
+  </testinput>
+  <expected>
+    <name>prt_ans1</name>
+    <expectedscore>1.0000000</expectedscore>
+    <expectedpenalty>0.0000000</expectedpenalty>
+    <expectedanswernote>prt_ans1-2-T</expectedanswernote>
+  </expected>
+</qtest>
+
+<deployedseed>1</deployedseed>
+<deployedseed>2</deployedseed>
+<deployedseed>3</deployedseed>
+<deployedseed>4</deployedseed>
+<deployedseed>5</deployedseed>
+<deployedseed>6</deployedseed>
+<deployedseed>7</deployedseed>
+<deployedseed>8</deployedseed>
+<deployedseed>9</deployedseed>
+<deployedseed>10</deployedseed>
 </question>
 </quiz>
