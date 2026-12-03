@@ -215,3 +215,13 @@ Retriever gave the Author: Specialist_tools/Drag_and_drop/Question_block.md, Aut
 Deviations reported: The build changed `stack_include_contrib("f.mac")` to `stack_include("contribl://f.mac")`: the same library, from the server's own STACK.
 ```
 
+## Entry 12 — planner · review (2026-12-03T10:30:09)
+
+**Reference files fetched:**
+- (none)
+
+```text
+Review decision: REJECT (keep_draft=True, plan_changed=False)
+Feedback to Author: 1) Close the Parsons block exactly as `[[/parsons]]` (the draft has `[[/parsons ]]` with a space) and check that all 9 blocks render. 2) Make the distractor wording match the style of the real steps so they aren't obvious: d2 should start "and its common ratio is \\(r=a\\)." (lowercase, same form as s3), and d1 should end the same way as s2. 3) Add a qtest with an empty answer (expected score 0, note prt_ans1-1-T). Keep everything else.
+```
+
