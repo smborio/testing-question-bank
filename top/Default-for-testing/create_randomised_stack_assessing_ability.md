@@ -225,3 +225,13 @@ Review decision: REJECT (keep_draft=True, plan_changed=False)
 Feedback to Author: 1) Close the Parsons block exactly as `[[/parsons]]` (the draft has `[[/parsons ]]` with a space) and check that all 9 blocks render. 2) Make the distractor wording match the style of the real steps so they aren't obvious: d2 should start "and its common ratio is \\(r=a\\)." (lowercase, same form as s3), and d1 should end the same way as s2. 3) Add a qtest with an empty answer (expected score 0, note prt_ans1-1-T). Keep everything else.
 ```
 
+## Entry 13 — author · build round 2 (2026-12-03T10:32:20)
+
+**Reference files fetched:**
+- (none)
+
+```text
+STACK API check: PASSED after 1 attempt(s).
+Retriever gave the Author: Specialist_tools/Drag_and_drop/Question_block.md, Authoring/Potential_response_trees.md, STACK_question_admin/Testing.md, Templates/Parsons-Proof/questions-ft-parsons-proof-2-Interchangable-order, Templates/Parsons-Proof/Parsons-proof-iff-feedback
+```
+
